@@ -1,0 +1,1310 @@
+<FTL>
+<textList name="TEXT_FIGHT_RI_TRAVELER">
+	<text>"Federation, you are the next of many kills that I foresee in my future! Let us duel!"</text>
+	<text>"What a disgusting ship you have there! I shall be doing the Multiverse a favor by ridding it from existence."</text>
+	<text>"A fellow Renegade? A true pleasure to meet you here, new friend! Now die."</text>
+	<text>"Crap, this isn't the solid gold reality. Oh, there's a ship here. Men, get ready for battle!"</text>
+	<text>"Where the hell are we? This is what we get for not using a warp-bay... wait, Federation? God damn it, we're in another one of those civil war realities. Looks like we're fighting our way out of this one!"</text>
+	<text>A Multiverse ship jumps in a few seconds later, ready to pillage. There's no other option but to fight!</text>
+	<text>"Bow down to me, foolish ship! This reality now belongs to us!" You doubt any ship could conquer an entire reality on their own, but regardless it's time for a fight!</text>
+	<text>"Apologies stranger, it's really nothing personal that we have to kill you. Scrap's a hard commodity to come by! Well not really, but you can never have enough."</text>
+	<text>"Don't even bother trying to run, Federation! Your ship is forfeit to me now! Hahahah!"</text>
+	<text>From out of the tunnel comes a foreboding, yet strangely colored Renegade ship. It looks like talking it out isn't an option, because their guns are already firing!</text>
+	<text>It's a common philosophy among Renegades that all scrap they can get their hands on belongs to them. You're guilty of this quite often as well, but now another Renegade has arrived and sees you as their next target!</text>
+	<text>"Hello there, friend! I have a gift for you, would you like to see it?" You reluctantly ask what it is, only to be met by them charging forward in an offensive attack!</text>
+	<text>"Haha, I am but 4 parallel universes ahead of you! But I will not have won until I've defeated you in EVERY universe! Yahoo!" The ship moves in to attack.</text>
+	<!--new batch! 5.1-->
+	<text>"You have to help me. No matter where I go, people keep calling me a Renegade. HOW DO THEY KNOW?! My name is Dan, I work in real estate, I just bought this ship to give it a test spin, and now everyone wants to kill me. And... and I want to kill everyone! Something's terribly wro-AGH! GIVE ME YOUR MONEY OR DIE!"</text>
+	<text>"One Renegade to another, my luck's kinda gone to shit. I heard a rumor, a myth really... that when a Renegade dies, supposedly you wake up in another body and start all over again. Frankly, I'm kind of hoping you kill me. Who knows, maybe some day I'll wake up as you! Hahah! Heh..."</text>
+	<text>"You'll never believe what I just came back from! I swear to god, there was this like, big place at the center of everything. There was a talking can of beans, and god himself, except he was a Slug with a big ring... and there was a guy with a collection of hats, and a guy with a card that smelled weird, and... and they were ALL SLUGS. I'M GOING INSANE!" The deranged Renegade raises his weapons, turning to violence in his madness.</text>
+	<text>It's strange, seeing so many Renegades around nowadays. A long time ago, there only used to be a few; it certainly wasn't a popular title. But something about the adventure has drawn more people in. As the newcomer approaches you however, it seems one of your adventures is about to end.</text>
+	<text>"Father, is that you?! Have you come back to me? You old coot, I hate you! Get out of my LIFE!" You have no idea what the Renegade on the other end is talking about, but whether they're your child or not, they're about to see the business end of your guns.</text>
+</textList>
+
+<textList name="TEXT_DEFEAT_RI_TRAVELER">
+	<text>"At least... when I'm dead... I won't have to look at your stupid face anymore..."</text>
+	<text>The Multiverse ship has ceased to function, sending out a mist of blue vapor from what was their drive. You scrap their ship.</text>
+	<text>"Ah shit, guess I'm dead now." The Renegade's vessel promptly shuts down.</text>
+	<text>You've sent another crew of Renegades to the great multiverse in the sky. You hope this doesn't end up being you someday down the line instead.</text>
+	<text>The Renegade has met their untimely end. That'll teach the galaxy not to mess with the likes of you.</text>
+	<text>In the end, this ship wasn't much different from you. All the same, they're the dead ones, and you aren't.</text>
+	<text>The defeat of this vessel marks another victory for you and your crew. You hold a celebratory toast in hopes to more successful battles after salvaging the wreck.</text>
+	<text>"Aaaaaaghghghghghgh," moans the enemy captain. He gasps for air, then falls over dead. The enemy is no more.</text>
+	<text>Some day, you might earn enough of a name for yourself that these ships stop trying to mess with you. But for now, you can cross another set of pillagers off the list.</text>
+	<text>You can't imagine what your kill count will be by the end of your mission, and frankly you aren't sure you want to find out. Still, there's nothing stopping you from salvaging these latest remains.</text>
+</textList>
+
+<!--SHIPNAME--><!--
+<ship name="SHIP_RI_TRAVELER_SHIPNAME" auto_blueprint="MT_SHIPNAME">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_SHIPNAME"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_SHIPNAME"/>
+</ship>
+
+<event name="RI_TRAVELER_SHIPNAME">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_SHIPNAME" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_SHIPNAME">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_SHIPNAME_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_SHIPNAME_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_SHIPNAME_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_SHIPNAME">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_SHIPNAME_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_SHIPNAME_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_SHIPNAME</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="LOOT"/>
+</event>-->
+
+
+<!--CRYSTAL_1-->
+<ship name="SHIP_RI_TRAVELER_CRYSTAL_1" auto_blueprint="MT_CRYSTAL_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_CRYSTAL_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_CRYSTAL_1"/>
+</ship>
+
+<event name="RI_TRAVELER_CRYSTAL_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_CRYSTAL_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_CRYSTAL_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_CRYSTAL_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_CRYSTAL_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_CRYSTAL_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_CRYSTAL_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_CRYSTAL_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_CRYSTAL_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_CRYSTAL_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_CRYSTAL_1"/>
+</event>
+
+
+<!--CRYSTAL_2-->
+<ship name="SHIP_RI_TRAVELER_CRYSTAL_2" auto_blueprint="MT_CRYSTAL_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_CRYSTAL_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_CRYSTAL_2"/>
+</ship>
+
+<event name="RI_TRAVELER_CRYSTAL_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_CRYSTAL_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_CRYSTAL_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_CRYSTAL_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_CRYSTAL_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_CRYSTAL_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_CRYSTAL_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_CRYSTAL_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_CRYSTAL_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_CRYSTAL_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_CRYSTAL_2"/>
+</event>
+
+
+<!--DYNASTY_1-->
+<ship name="SHIP_RI_TRAVELER_DYNASTY_1" auto_blueprint="MT_DYNASTY_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_DYNASTY_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_DYNASTY_1"/>
+</ship>
+
+<event name="RI_TRAVELER_DYNASTY_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_DYNASTY_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_DYNASTY_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_DYNASTY_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_DYNASTY_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_DYNASTY_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_DYNASTY_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_DYNASTY_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_DYNASTY_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_DYNASTY_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_DYNASTY_1_FIRE"/>
+</event>
+
+
+<!--DYNASTY_2-->
+<ship name="SHIP_RI_TRAVELER_DYNASTY_2" auto_blueprint="MT_DYNASTY_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_DYNASTY_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_DYNASTY_2"/>
+</ship>
+
+<event name="RI_TRAVELER_DYNASTY_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_DYNASTY_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_DYNASTY_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_DYNASTY_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_DYNASTY_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_DYNASTY_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_DYNASTY_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_DYNASTY_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_DYNASTY_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_DYNASTY_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_DYNASTY_2"/>
+</event>
+
+
+<!--ENGI_1-->
+<ship name="SHIP_RI_TRAVELER_ENGI_1" auto_blueprint="MT_ENGI_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_ENGI_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_ENGI_1"/>
+</ship>
+
+<event name="RI_TRAVELER_ENGI_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_ENGI_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_ENGI_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_ENGI_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_ENGI_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_ENGI_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_ENGI_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_ENGI_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_ENGI_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_ENGI_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_ENGI_1_MANNING"/>
+</event>
+
+
+<!--ENGI_2-->
+<ship name="SHIP_RI_TRAVELER_ENGI_2" auto_blueprint="MT_ENGI_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_ENGI_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_ENGI_2"/>
+</ship>
+
+<event name="RI_TRAVELER_ENGI_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_ENGI_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_ENGI_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_ENGI_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_ENGI_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_ENGI_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_ENGI_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_ENGI_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_ENGI_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_ENGI_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_ENGI_2_REPAIR"/>
+</event>
+
+
+<!--ENGI_3-->
+<ship name="SHIP_RI_TRAVELER_ENGI_3" auto_blueprint="MT_ENGI_3">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_ENGI_3"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_ENGI_3"/>
+</ship>
+
+<event name="RI_TRAVELER_ENGI_3">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_ENGI_3" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_ENGI_3">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_ENGI_3_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_ENGI_3_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_ENGI_3_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_ENGI_3">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_ENGI_3_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_ENGI_3_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_ENGI_3</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_ENGI_3"/>
+</event>
+
+
+<!--ENGINEER_1-->
+<ship name="SHIP_RI_TRAVELER_ENGINEER_1" auto_blueprint="MT_ENGINEER_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_ENGINEER_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_ENGINEER_1"/>
+</ship>
+
+<event name="RI_TRAVELER_ENGINEER_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_ENGINEER_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_ENGINEER_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_ENGINEER_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_ENGINEER_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_ENGINEER_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_ENGINEER_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_ENGINEER_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_ENGINEER_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_ENGINEER_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_ENGINEER_1"/>
+</event>
+
+
+<!--ENGINEER_2-->
+<ship name="SHIP_RI_TRAVELER_ENGINEER_2" auto_blueprint="MT_ENGINEER_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_ENGINEER_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_ENGINEER_2"/>
+</ship>
+
+<event name="RI_TRAVELER_ENGINEER_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_ENGINEER_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_ENGINEER_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_ENGINEER_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_ENGINEER_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_ENGINEER_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_ENGINEER_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_ENGINEER_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_ENGINEER_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_ENGINEER_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_ENGINEER_2"/>
+</event>
+
+
+<!--FEDERATION_1-->
+<ship name="SHIP_RI_TRAVELER_FEDERATION_1" auto_blueprint="MT_FEDERATION_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_FEDERATION_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_FEDERATION_1"/>
+</ship>
+
+<event name="RI_TRAVELER_FEDERATION_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_FEDERATION_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_FEDERATION_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_FEDERATION_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_FEDERATION_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_FEDERATION_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_FEDERATION_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_FEDERATION_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_FEDERATION_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_FEDERATION_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<augment name="RI_MINOR_FED_1"/>
+</event>
+
+
+<!--FEDERATION_2-->
+<ship name="SHIP_RI_TRAVELER_FEDERATION_2" auto_blueprint="MT_FEDERATION_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_FEDERATION_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_FEDERATION_2"/>
+</ship>
+
+<event name="RI_TRAVELER_FEDERATION_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_FEDERATION_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_FEDERATION_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_FEDERATION_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_FEDERATION_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_FEDERATION_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_FEDERATION_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_FEDERATION_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_FEDERATION_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_FEDERATION_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_FED_2"/>
+</event>
+
+
+<!--FEDERATION_3-->
+<ship name="SHIP_RI_TRAVELER_FEDERATION_3" auto_blueprint="MT_FEDERATION_3">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_FEDERATION_3"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_FEDERATION_3"/>
+</ship>
+
+<event name="RI_TRAVELER_FEDERATION_3">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_FEDERATION_3" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_FEDERATION_3">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_FEDERATION_3_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_FEDERATION_3_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_FEDERATION_3_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_FEDERATION_3">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_FEDERATION_3_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_FEDERATION_3_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_FEDERATION_3</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_FED_3"/>
+</event>
+
+
+<!--FEDERATION_4-->
+<ship name="SHIP_RI_TRAVELER_FEDERATION_4" auto_blueprint="MT_FEDERATION_4">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_FEDERATION_4"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_FEDERATION_4"/>
+</ship>
+
+<event name="RI_TRAVELER_FEDERATION_4">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_FEDERATION_4" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_FEDERATION_4">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_FEDERATION_4_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_FEDERATION_4_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_FEDERATION_4_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_FEDERATION_4">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_FEDERATION_4_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_FEDERATION_4_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_FEDERATION_4</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<crewMember amount="1" all_skills="1" class="ri_minor_fed_4">Lock</crewMember>
+</event>
+
+
+<!--FREEMAN_1-->
+<ship name="SHIP_RI_TRAVELER_FREEMAN_1" auto_blueprint="MT_FREEMAN_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_FREEMAN_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_FREEMAN_1"/>
+</ship>
+
+<event name="RI_TRAVELER_FREEMAN_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_FREEMAN_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_FREEMAN_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_FREEMAN_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_FREEMAN_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_FREEMAN_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_FREEMAN_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_FREEMAN_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_FREEMAN_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_FREEMAN_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_FREEMAN_1"/>
+</event>
+
+
+<!--FREEMAN_2-->
+<ship name="SHIP_RI_TRAVELER_FREEMAN_2" auto_blueprint="MT_FREEMAN_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_FREEMAN_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_FREEMAN_2"/>
+</ship>
+
+<event name="RI_TRAVELER_FREEMAN_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_FREEMAN_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_FREEMAN_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_FREEMAN_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_FREEMAN_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_FREEMAN_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_FREEMAN_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_FREEMAN_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_FREEMAN_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_FREEMAN_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<crewMember amount="1" all_skills="1" class="ri_minor_freeman_2">Lock</crewMember>
+</event>
+
+
+<!--LEECH_1-->
+<ship name="SHIP_RI_TRAVELER_LEECH_1" auto_blueprint="MT_LEECH_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_LEECH_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_LEECH_1"/>
+</ship>
+
+<event name="RI_TRAVELER_LEECH_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_LEECH_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_LEECH_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_LEECH_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_LEECH_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_LEECH_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_LEECH_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_LEECH_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_LEECH_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_LEECH_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_LEECH_1"/>
+</event>
+
+
+<!--LEECH_2-->
+<ship name="SHIP_RI_TRAVELER_LEECH_2" auto_blueprint="MT_LEECH_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_LEECH_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_LEECH_2"/>
+</ship>
+
+<event name="RI_TRAVELER_LEECH_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_LEECH_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_LEECH_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_LEECH_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_LEECH_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_LEECH_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_LEECH_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_LEECH_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_LEECH_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_LEECH_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<drone name="RI_MINOR_LEECH_2"/>
+</event>
+
+
+<!--LEECH_3-->
+<ship name="SHIP_RI_TRAVELER_LEECH_3" auto_blueprint="MT_LEECH_3">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_LEECH_3"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_LEECH_3"/>
+</ship>
+
+<event name="RI_TRAVELER_LEECH_3">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_LEECH_3" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_LEECH_3">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_LEECH_3_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_LEECH_3_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_LEECH_3_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_LEECH_3">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_LEECH_3_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_LEECH_3_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_LEECH_3</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_LEECH_3"/>
+</event>
+
+
+<!--LOSTSUN_1-->
+<ship name="SHIP_RI_TRAVELER_LOSTSUN_1" auto_blueprint="MT_LOSTSUN_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_LOSTSUN_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_LOSTSUN_1"/>
+</ship>
+
+<event name="RI_TRAVELER_LOSTSUN_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_LOSTSUN_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_LOSTSUN_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_LOSTSUN_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_LOSTSUN_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_LOSTSUN_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_LOSTSUN_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_LOSTSUN_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_LOSTSUN_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_LOSTSUN_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_LOSTSUN_1"/>
+</event>
+
+
+<!--LOSTSUN_2-->
+<ship name="SHIP_RI_TRAVELER_LOSTSUN_2" auto_blueprint="MT_LOSTSUN_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_LOSTSUN_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_LOSTSUN_2"/>
+</ship>
+
+<event name="RI_TRAVELER_LOSTSUN_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_LOSTSUN_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_LOSTSUN_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_LOSTSUN_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_LOSTSUN_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_LOSTSUN_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_LOSTSUN_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_LOSTSUN_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_LOSTSUN_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_LOSTSUN_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_LOSTSUN_2"/>
+</event>
+
+
+<!--MANTIS_1-->
+<ship name="SHIP_RI_TRAVELER_MANTIS_1" auto_blueprint="MT_MANTIS_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_MANTIS_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_MANTIS_1"/>
+</ship>
+
+<event name="RI_TRAVELER_MANTIS_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_MANTIS_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_MANTIS_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_MANTIS_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_MANTIS_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_MANTIS_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_MANTIS_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_MANTIS_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_MANTIS_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_MANTIS_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<augment name="RI_MINOR_MANTIS_1"/>
+</event>
+
+
+<!--MANTIS_2-->
+<ship name="SHIP_RI_TRAVELER_MANTIS_2" auto_blueprint="MT_MANTIS_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_MANTIS_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_MANTIS_2"/>
+</ship>
+
+<event name="RI_TRAVELER_MANTIS_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_MANTIS_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_MANTIS_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_MANTIS_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_MANTIS_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_MANTIS_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_MANTIS_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_MANTIS_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_MANTIS_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_MANTIS_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_MANTIS_2"/>
+</event>
+
+
+<!--ORCHID_1-->
+<ship name="SHIP_RI_TRAVELER_ORCHID_1" auto_blueprint="MT_ORCHID_1">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_ORCHID_1"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_ORCHID_1"/>
+</ship>
+
+<event name="RI_TRAVELER_ORCHID_1">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_ORCHID_1" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_ORCHID_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_ORCHID_1_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_ORCHID_1_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_ORCHID_1_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_ORCHID_1">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_ORCHID_1_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_ORCHID_1_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_ORCHID_1</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_ORCHID_1"/>
+</event>
+
+
+<!--ORCHID_2-->
+<ship name="SHIP_RI_TRAVELER_ORCHID_2" auto_blueprint="MT_ORCHID_2">
+	<surrender  chance="0.80" min="2" max="3" load="SURRENDER_MULTIVERSE_TRAVELER"/>
+	<destroyed load="DESTROY_RI_TRAVELER_ORCHID_2"/>
+	<deadCrew load="DEADCREW_RI_TRAVELER_ORCHID_2"/>
+</ship>
+
+<event name="RI_TRAVELER_ORCHID_2">
+	<text load="TEXT_FIGHT_RI_TRAVELER"/>
+	<ship load="SHIP_RI_TRAVELER_ORCHID_2" hostile="true"/> 
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="COMBAT_CHECK"/>
+	</choice>
+	<choice hidden="true" req="JUDGE_BOON_RENEGADE">
+		<text>Use your blessing to avoid combat.</text>
+		<event load="MV_TRAVELER_BOON"/>
+	</choice>
+</event>
+
+<event name="DESTROY_RI_TRAVELER_ORCHID_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_ORCHID_2_DROP_CHANCE"/>
+	</choice>
+</event>
+<eventList name="RI_TRAVELER_ORCHID_2_DROP_CHANCE">
+	<event>
+		<text id="renegade_drop_fail"/>
+		<autoReward level="LOW">stuff</autoReward>
+	</event>
+	<event><loadEvent>RI_TRAVELER_ORCHID_2_DROP</loadEvent></event>
+</eventList>
+<event name="DEADCREW_RI_TRAVELER_ORCHID_2">
+	<text load="TEXT_DEFEAT_RI_TRAVELER"/>
+	<autoReward level="HIGH">standard_no_item</autoReward>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event><loadEvent>RI_TRAVELER_ORCHID_2_DROP</loadEvent></event>
+	</choice>
+</event>
+<event name="RI_TRAVELER_ORCHID_2_DROP">
+	<text id="renegade_drop_yes"/>
+	<achievement silent="false">ACH_RI_TRAVELER_ORCHID_2</achievement>
+	<autoReward level="LOW">stuff</autoReward>
+	<weapon name="RI_MINOR_ORCHID_2"/>
+</event>
+</FTL>

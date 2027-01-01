@@ -1,9 +1,11 @@
+<FTL>
 <mod:findLike type="scripts" reverse="false">
 	<mod-append:script>data/ri_scripts/core.lua</mod-append:script>
 	<mod-append:script>data/ri_scripts/weapons.lua</mod-append:script>
 	<mod-append:script>data/ri_scripts/drones.lua</mod-append:script>
 	<mod-append:script>data/ri_scripts/crew.lua</mod-append:script>
 	<mod-append:script>data/ri_scripts/augments.lua</mod-append:script>
+	<mod-append:script>data/ri_scripts/events.lua</mod-append:script>
 </mod:findLike>
 
 <mod:findLike type="drones" reverse="false" limit="1">
@@ -20,6 +22,11 @@
 		<tooltipName>System Analyst</tooltipName>
 	</mod-append:drone>
 </mod:findLike>
+
+<events>
+	<eventFile>special_ri_travelers</eventFile>
+	<variable name="loc_ri_beacon_active" op="set" val="0"/>
+</events>
 
 <mod:findLike type="crew" reverse="false" limit="1">
 	<mod-append:race name="ri_minor_crew_engi_1_manning">
@@ -169,5 +176,291 @@
 		</powerEffect>
 	</mod-append:race>
 	<mod-append:race name="ri_minor_freeman_2">
+		<repairSpeed>0.5</repairSpeed>
+		<moveSpeedMultiplier>1</moveSpeedMultiplier>
+		<damageMultiplier>1.2</damageMultiplier>
+		<animBase>mantis</animBase>
+		<deathSounds>
+			<deathSound>mantisDeath</deathSound>
+		</deathSounds>
+		<shootingSounds>
+			<shootingSound>mantisSpit1</shootingSound>
+			<shootingSound>mantisSpit2</shootingSound>
+			<shootingSound>mantisSpit3</shootingSound>
+		</shootingSounds>
+		<powerEffect name="og_minor_freeman_2_boost">
+			<powerCharges>1</powerCharges>
+			<cooldown>17</cooldown>
+			<jumpCooldown>full</jumpCooldown>
+			<powerSounds>
+				<finishSound>mantisSplat1</finishSound>
+				<finishSound>mantisSplat2</finishSound>
+				<finishSound>mantisSplat3</finishSound>
+			</powerSounds>
+			<req type="enemy">
+				<minHealth>10</minHealth>
+				<enemyInRoom/>
+			</req>
+			<activateWhenReady enemiesOnly="true">true</activateWhenReady>
+			<buttonText>PHEROMONE</buttonText>
+			<tooltip>[COOLDOWN:17s DURATION:7s]
+				Permanently increases health by 1, movement speed by 3%, and crew damage by 3%, scales multiplicatively.
+				Temporarily increases movement speed to 1.6x and crew damage to 2.2x.</tooltip>
+			<cooldownColor r="171" g="223" b="255"/>
+			<temporaryEffect>
+				<duration>7</duration>
+				<cooldownColor r="215" g="126" b="195"/>
+				<finishSounds>
+					<finishSound>mantisSplat1</finishSound>
+					<finishSound>mantisSplat2</finishSound>
+					<finishSound>mantisSplat3</finishSound>
+				</finishSounds>
+				<effectAnim>pheromones_f</effectAnim>
+				<moveSpeedMultiplier>1.6</moveSpeedMultiplier>
+				<damageMultiplier>2.2</damageMultiplier>
+			</temporaryEffect>
+		</powerEffect>
 	</mod-append:race>
 </mod:findLike>
+
+<mod:findLike type="augments" reverse="false" limit="1">
+	<mod-append:aug name="RI_MINOR_MANTIS_1">
+		<statBoosts>
+			<statBoost name="moveSpeedMultiplier">
+				<boostType>MULT</boostType>
+				<shipTarget>ALL</shipTarget>
+				<crewTarget>ALLIES</crewTarget>
+				<droneTarget>CREW</droneTarget>
+				<amount>1.33</amount>
+				<priority>0</priority>
+				<blackList>
+					<human_technician_drone/>
+					<zoltan_osmian_hologram/>
+					<bucket/>
+					<hologram/>
+					<gnome/>
+					<repair/> <!--TRC-->
+				</blackList>
+				<systemPowerDependency>
+					<oxygen/>
+				</systemPowerDependency>
+				<systemPowerScaling>
+					<noSys>0</noSys>
+					<noPwr>0</noPwr>
+					<onePwr>1</onePwr>
+					<twoPwr>2</twoPwr>
+					<threePwr>3</threePwr>
+					<fourPwr>4</fourPwr>
+				</systemPowerScaling>
+			</statBoost>
+			<statBoost name="powerRechargeMultiplier">
+				<boostType>MULT</boostType>
+				<shipTarget>ORIGINAL_SHIP</shipTarget>
+				<crewTarget>ALLIES</crewTarget>
+				<droneTarget>CREW</droneTarget>
+				<amount>1.15</amount>
+				<priority>0</priority>
+				<blackList>
+					<human_technician_drone/>
+					<zoltan_osmian_hologram/>
+					<hologram/>
+				</blackList>
+				<systemPowerDependency>
+					<oxygen/>
+				</systemPowerDependency>
+				<systemPowerScaling>
+					<noSys>0</noSys>
+					<noPwr>0</noPwr>
+					<onePwr>1</onePwr>
+					<twoPwr>2</twoPwr>
+					<threePwr>3</threePwr>
+					<fourPwr>4</fourPwr>
+				</systemPowerScaling>
+			</statBoost>
+		</statBoosts>
+		<icon>icon_suzpheromones</icon>
+    </mod-append:aug>
+</mod:findLike>
+
+<mod:findLike type="achievements" limit="1">
+	<mod-append:page>
+		<section text="Minor Renegades" hidden="false">
+			<!--achievement name="ACH_RI_TRAVELER_SHIPNAME">
+				<name>SHIPNAME Minor Renegade</name>
+				<description>Defeat the SHIPNAME Minor Renegade and get the LOOT.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement-->
+			<achievement name="ACH_RI_TRAVELER_CRYSTAL_1">
+				<name>Crystalline 1 Minor Renegade</name>
+				<description>Defeat the Crystalline 1 Minor Renegade and get the Dark Shard.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_CRYSTAL_2">
+				<name>Crystalline 2 Minor Renegade</name>
+				<description>Defeat the Crystalline 2 Minor Renegade and get the Citrine Accelerator.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_DYNASTY_1">
+				<name>Dynasty 1 Minor Renegade</name>
+				<description>Defeat the Dynasty 1 Minor Renegade and get the Hell-Walker.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_DYNASTY_2">
+				<name>Dynasty 2 Minor Renegade</name>
+				<description>Defeat the Dynasty 2 Minor Renegade and get the Accelerator.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ENGI_1">
+				<name>Engi 1 Minor Renegade</name>
+				<description>Defeat the Engi 1 Minor Renegade and get the Sec-Unit.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ENGI_2">
+				<name>Engi 2 Minor Renegade</name>
+				<description>Defeat the Engi 2 Minor Renegade and get the Hull-Defender.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ENGI_3">
+				<name>Engi 3 Minor Renegade</name>
+				<description>Defeat the Engi 3 Minor Renegade and get the Weighted Ion.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ENGINEER_1">
+				<name>Engineer 1 Minor Renegade</name>
+				<description>Defeat the Engineer 1 Minor Renegade and get the Twofold Drone.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ENGINEER_2">
+				<name>Engineer 2 Minor Renegade</name>
+				<description>Defeat the Engineer 2 Minor Renegade and get the System Analyst.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_FEDERATION_1">
+				<name>Federation 1 Minor Renegade</name>
+				<description>Defeat the Federation 1 Minor Renegade and get Total Ignition.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_FEDERATION_2">
+				<name>Federation 2 Minor Renegade</name>
+				<description>Defeat the Federation 2 Minor Renegade and get the Echo Burst.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_FEDERATION_3">
+				<name>Federation 3 Minor Renegade</name>
+				<description>Defeat the Federation 3 Minor Renegade and get the Laser-Beam Drone.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_FEDERATION_4">
+				<name>Federation 4 Minor Renegade</name>
+				<description>Defeat the Federation 4 Minor Renegade and get the Human Cheater.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_FREEMAN_1">
+				<name>Free Mantis 1 Minor Renegade</name>
+				<description>Defeat the Free Mantis 1 Minor Renegade and get the Upcycler Bomb.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_FREEMAN_2">
+				<name>Free Mantis 2 Minor Renegade</name>
+				<description>Defeat the Free Mantis 2 Minor Renegade and get the Unlimited Mantis.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_LEECH_1">
+				<name>Leech 1 Minor Renegade</name>
+				<description>Defeat the Leech 1 Minor Renegade and get the Chain Syphon Gun.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_LEECH_2">
+				<name>Leech 2 Minor Renegade</name>
+				<description>Defeat the Leech 2 Minor Renegade and get the Gambler Drone.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_LEECH_3">
+				<name>Leech 3 Minor Renegade</name>
+				<description>Defeat the Leech 3 Minor Renegade and get the Leech Gun MK I.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_LOSTSUN_1">
+				<name>Lostsun 1 Minor Renegade</name>
+				<description>Defeat the Lostsun 1 Minor Renegade and get the 'Pyrrhus' Missiles.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_LOSTSUN_2">
+				<name>Lostsun 2 Minor Renegade</name>
+				<description>Defeat the Lostsun 2 Minor Renegade and get the Ignited Buckshot.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_MANTIS_1">
+				<name>Mantis 1 Minor Renegade</name>
+				<description>Defeat the Mantis 1 Minor Renegade and get the Bloodthirsty Pheromones.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_MANTIS_2">
+				<name>Mantis 2 Minor Renegade</name>
+				<description>Defeat the Mantis 2 Minor Renegade and get the Bloodletting.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ORCHID_1">
+				<name>Orchid 1 Minor Renegade</name>
+				<description>Defeat the Orchid 1 Minor Renegade and get the Root.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ORCHID_2">
+				<name>Orchid 2 Minor Renegade</name>
+				<description>Defeat the Orchid 2 Minor Renegade and get the Pop Kernel.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+		</section>
+	</mod-append:page>
+</mod:findLike>
+</FTL>

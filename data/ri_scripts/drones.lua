@@ -58,7 +58,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
 		for drone in vter(shipManager.droneSystem.drones) do
 			--print(drone.pause)
 			--print(drone.additionalPause)
-			if (not drone:GetDeployed() or drone.bDead) and drone.table.ri_minor_dynasty_timer then
+			if (not drone:GetDeployed() or drone.bDead) and drone.table and drone.table.ri_minor_dynasty_timer then
 				drone.table.ri_minor_dynasty_timer = nil
 			end
 			if drone.blueprint.name == "RI_MINOR_DYNASTY_2" and drone.pause <= 0 and drone.additionalPause <= 0 and drone:GetDeployed() and not drone.bDead then
@@ -88,24 +88,24 @@ local subBlueprint = Hyperspace.Blueprints:GetDroneBlueprint("RI_MINOR_ENGINEER_
 script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
 	if shipManager:HasSystem(4) then
 		for drone in vter(shipManager.droneSystem.drones) do
-			if (not drone:GetDeployed() or drone.bDead) and drone.table.ri_minor_engineer_subdrone then
+			if (not drone:GetDeployed() or drone.bDead) and drone.table and drone.table.ri_minor_engineer_subdrone then
 				drone.table.ri_minor_engineer_subdrone:BlowUp(false)
 				drone.table.ri_minor_engineer_subdrone.table.ri_minor_engineer_parentdrone = nil
 				drone.table.ri_minor_engineer_subdrone.table.ri_minor_engineer_is_subdrone = false
 				drone.table.ri_minor_engineer_subdrone = nil
 			end
-			if drone.table.ri_minor_engineer_subdrone and (not drone.table.ri_minor_engineer_subdrone:GetDeployed() or drone.table.ri_minor_engineer_subdrone.bDead) then
+			if drone.table and drone.table.ri_minor_engineer_subdrone and (not drone.table.ri_minor_engineer_subdrone:GetDeployed() or drone.table.ri_minor_engineer_subdrone.bDead) then
 				drone.table.ri_minor_engineer_subdrone:BlowUp(false)
 				drone.table.ri_minor_engineer_subdrone.table.ri_minor_engineer_parentdrone = nil
 				drone.table.ri_minor_engineer_subdrone.table.ri_minor_engineer_is_subdrone = false
 				drone.table.ri_minor_engineer_subdrone = nil
 				drone:BlowUp(false)
 			end
-			if drone.table.ri_minor_engineer_subdrone then
+			if drone.table and drone.table.ri_minor_engineer_subdrone then
 				drone.table.ri_minor_engineer_subdrone.powered = drone.powered
 			end
 			if drone.blueprint.name == "RI_MINOR_ENGINEER_1" and drone:GetDeployed() and not drone.bDead then
-				if not drone.table.ri_minor_engineer_subdrone then
+				if drone.table and not drone.table.ri_minor_engineer_subdrone then
 					local temp = spawn_temp_drone(subBlueprint, shipManager, Hyperspace.ships(1-shipManager.iShipId), nil, 999, drone.position)
 					drone.table.ri_minor_engineer_subdrone = temp
 					drone.table.ri_minor_engineer_subdrone.table.ri_minor_engineer_parentdrone = drone
@@ -165,4 +165,11 @@ script.on_internal_event(Defines.InternalEvents.DRONE_FIRE, function(projectile,
 		projectileNew:ComputeHeading()
 		Hyperspace.Sounds:PlaySoundMix("lightLaser1", -1, false)
 	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_INITIALIZE, function(projectile)
+	if projectile.extend.name == "DRONE_RI_MINOR_LEECH_2" and math.random() > 0.5 then
+		projectile:Kill()
+	end
+	return Defines.Chain.CONTINUE
 end)

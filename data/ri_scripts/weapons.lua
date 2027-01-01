@@ -6,6 +6,8 @@ local is_first_shot = mods.multiverse.is_first_shot
 
 local offset_point_in_direction = mods.ri.offset_point_in_direction
 local get_distance = mods.ri.get_distance
+local get_room_at_location = mods.ri.get_room_at_location
+local get_random_point_in_radius = mods.ri.get_random_point_in_radius
 
 script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
 	local shipManager = Hyperspace.ships(weapon.iShipId)
@@ -66,23 +68,112 @@ script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projec
 	end
 end)
 
-	local fed_phantom_shard_blueprint = Hyperspace.Blueprints:GetWeaponBlueprint("RI_MINOR_FED_2_PHANTOM")
-	script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA, function(shipManager, projectile, location, damage, forceHit, shipFriendlyFire)
-		if projectile and (projectile.extend.name == "RI_MINOR_FED_2" or projectile.extend.name == "RI_MINOR_FED_2_PHANTOM") and projectile.table.ri_minor_fed_phantom then
-			local spaceManager = Hyperspace.App.world.space
-			local projectileNew = spaceManager:CreateLaserBlast(
-				fed_phantom_shard_blueprint,
-				Hyperspace.Pointf(projectile.table.ri_minor_fed_phantom.x + math.random(-50, 50), projectile.table.ri_minor_fed_phantom.y + math.random(-50, 50)),
-				projectile.table.ri_minor_fed_phantom.space,
-				projectile.ownerId,
-				shipManager:GetRandomRoomCenter(),
-				projectile.destinationSpace,
-				0
-				)
-			projectile.table.ri_minor_fed_phantom.count = projectile.table.ri_minor_fed_phantom.count - 1
-			if projectile.table.ri_minor_fed_phantom.count >= 1 then
-				projectileNew.table.ri_minor_fed_phantom = projectile.table.ri_minor_fed_phantom
+local fed_phantom_shard_blueprint = Hyperspace.Blueprints:GetWeaponBlueprint("RI_MINOR_FED_2_PHANTOM")
+script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA, function(shipManager, projectile, location, damage, forceHit, shipFriendlyFire)
+	if projectile and (projectile.extend.name == "RI_MINOR_FED_2" or projectile.extend.name == "RI_MINOR_FED_2_PHANTOM") and projectile.table.ri_minor_fed_phantom then
+		local spaceManager = Hyperspace.App.world.space
+		local projectileNew = spaceManager:CreateLaserBlast(
+			fed_phantom_shard_blueprint,
+			Hyperspace.Pointf(projectile.table.ri_minor_fed_phantom.x + math.random(-50, 50), projectile.table.ri_minor_fed_phantom.y + math.random(-50, 50)),
+			projectile.table.ri_minor_fed_phantom.space,
+			projectile.ownerId,
+			shipManager:GetRandomRoomCenter(),
+			projectile.destinationSpace,
+			0
+			)
+		projectile.table.ri_minor_fed_phantom.count = projectile.table.ri_minor_fed_phantom.count - 1
+		if projectile.table.ri_minor_fed_phantom.count >= 1 then
+			projectileNew.table.ri_minor_fed_phantom = projectile.table.ri_minor_fed_phantom
+		end
+	end
+	return Defines.Chain.CONTINUE, forceHit, shipFriendlyFire
+end)
+
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
+	if weapon.blueprint.name == "RI_MINOR_FREEMAN_1" and weapon.iShipId == 0 then
+		Hyperspace.ships.player:ModifyMissileCount(1)
+	end
+end)
+
+local bonus_power = 0
+script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA_HIT, function(shipManager, projectile, location, damage, shipFriendlyFire)
+	if projectile.extend.name == "RI_MINOR_LEECH_1" and projectile.flight_animation.animName == "debris_large_fire" and bonus_power < 3 then
+		bonus_power = bonus_power + 1
+	end
+	return Defines.Chain.CONTINUE
+end)
+
+script.on_internal_event(Defines.InternalEvents.JUMP_ARRIVE, function(shipManager)
+	if shipManager.iShipId == 0 and bonus_power > 0 then
+		bonus_power = 0
+	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.SET_BONUS_POWER, function(system, amount)
+	if system.iSystemType == 3 and bonus_power > 0 then
+		amount = amount + bonus_power
+	end
+	return Defines.Chain.CONTINUE, amount
+end)
+
+local active_oxygen_rooms = {[0] = false, [1] = false}
+local oxygen_rooms = {[0] = {}, [1] = {}}
+script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA_HIT, function(shipManager, projectile, location, damage, shipFriendlyFire)
+	if projectile.extend.name == "RI_MINOR_LOSTSUN_1" then
+		local room = get_room_at_location(shipManager, location, true)
+		oxygen_rooms[shipManager.iShipId][room] = 10
+		active_oxygen_rooms[shipManager.iShipId] = true
+	end
+	return Defines.Chain.CONTINUE
+end)
+
+script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
+	if active_oxygen_rooms[shipManager.iShipId] then
+		local any = false
+		for room in vter(shipManager.ship.vRoomList) do
+			if oxygen_rooms[shipManager.iShipId][room.iRoomId] then
+				shipManager.oxygenSystem:ModifyRoomOxygen(room.iRoomId, 10)
+				oxygen_rooms[shipManager.iShipId][room.iRoomId] = oxygen_rooms[shipManager.iShipId][room.iRoomId] - time_increment(true)
+				if oxygen_rooms[shipManager.iShipId][room.iRoomId] <= 0 then
+					oxygen_rooms[shipManager.iShipId][room.iRoomId] = false
+				else
+					any = true
+				end
 			end
 		end
-		return Defines.Chain.CONTINUE, forceHit, shipFriendlyFire
-	end)
+		if not any then
+			active_oxygen_rooms[shipManager.iShipId] = false
+		end
+	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_INITIALIZE, function(projectile, blueprint)
+	if blueprint.name == "RI_MINOR_LOSTSUN_2_DEBRIS" then
+		projectile.target = get_random_point_in_radius(projectile.target, 100) 
+		projectile.bBroadcastTarget = true
+	end
+end)
+
+local last_hull = 30
+script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
+	if shipManager.iShipId == 0 and last_hull ~= shipManager.ship.hullIntegrity.first then
+		last_hull = shipManager.ship.hullIntegrity.first
+		local ratio = 0
+		if shipManager.ship.hullIntegrity.second > 1 then
+			ratio = (shipManager.ship.hullIntegrity.first - 1) / (shipManager.ship.hullIntegrity.second - 1)
+		end
+		local result = 0.375 + (ratio * 0.625)
+		Hyperspace.Blueprints:GetWeaponBlueprint("RI_MINOR_MANTIS_2").cooldown = 4 * result
+	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
+	local shipManager = Hyperspace.ships(weapon.iShipId)
+	if is_first_shot(weapon, true) and shipManager:HasEquipment("RI_MINOR_ORCHID_2") then
+		for listWeapon in vter(shipManager:GetWeaponList()) do
+			if listWeapon.blueprint.name == "RI_MINOR_ORCHID_2" and listWeapon.boostLevel < listWeapon.blueprint.boostPower.count then
+				listWeapon.boostLevel = weapon.boostLevel + 1
+			end
+		end
+	end
+end)

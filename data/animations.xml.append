@@ -438,3 +438,280 @@
 	<time>1</time>
 </anim>
 </FTL>
+
+<!--Freemantis-->
+<FTL>
+<animSheet name="ri_minor_freeman_1" w="555" h="46" fw="37" fh="46">weapons_ri_minor/ri_minor_freeman_1.png</animSheet>
+<weaponAnim name="ri_minor_freeman_1">
+	<sheet>ri_minor_freeman_1</sheet>
+	<desc length="15" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>13</fireFrame>
+	<firePoint x="22" y="24" />
+	<mountPoint x="6" y="28" />
+	<chargeImage>weapon_bombs/bomblauncher_recycle_glow.png</chargeImage>
+</weaponAnim>
+
+<animSheet name="ri_minor_freeman_2" w="350" h="490" fw="35" fh="35">people/ri_minor_freeman_2_base.png</animSheet>
+<anim name="ri_minor_freeman_2_clone">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="6" x="0" y="2"/>
+	<time>0.7</time>
+</anim>
+<anim name="ri_minor_freeman_2_death_left">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="7" x="0" y="1"/>
+	<time>0.7</time>
+</anim>
+<anim name="ri_minor_freeman_2_death_right">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="7" x="0" y="1"/>
+	<time>0.7</time>
+</anim>
+<anim name="ri_minor_freeman_2_walk_down">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="5" x="0" y="13"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_walk_right">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="5" x="5" y="13"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_walk_up">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="5" x="0" y="12"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_walk_left">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="5" x="5" y="12"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_shoot_down">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="0" y="11"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_shoot_right">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="4" y="11"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_shoot_up">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="2" y="0"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_shoot_left">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="6" y="0"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_fire_down">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="0" y="10"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_fire_right">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="4" y="10"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_fire_up">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="0" y="9"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_fire_left">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="4" y="9"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_repair">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="9" x="0" y="8"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_punch_up">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="10" x="0" y="7"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_punch_down">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="10" x="0" y="6"/>
+	<time>1.0</time>
+</anim>
+<anim name="ri_minor_freeman_2_teleport">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="9" x="0" y="3"/>
+	<time>0.5</time>
+</anim>
+<anim name="ri_minor_freeman_2_type_right">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="0" y="5"/>
+	<time>1</time>
+</anim>
+<anim name="ri_minor_freeman_2_type_left">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="4" y="5"/>
+	<time>1</time>
+</anim>
+<anim name="ri_minor_freeman_2_type_up">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="0" y="4"/>
+	<time>1</time>
+</anim>
+<anim name="ri_minor_freeman_2_type_down">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="4" x="4" y="4"/>
+	<time>1</time>
+</anim>
+<anim name="ri_minor_freeman_2_portrait">
+	<sheet>ri_minor_freeman_2</sheet>
+	<desc length="1" x="0" y="0"/>
+	<time>1</time>
+</anim>
+</FTL>
+
+<!--Leech-->
+<FTL>
+<animSheet name="ri_minor_leech_1_chargeglow" w="117" h="53" fw="39" fh="53">weapons_ri_minor/ri_minor_leech_1_chargeglow.png</animSheet>
+<anim name="ri_minor_leech_1_chargeglow">
+	<sheet>ri_minor_leech_1_chargeglow</sheet>
+	<desc length="3" x="0" y="0"/>
+	<time>1.0</time>
+</anim>
+<animSheet name="ri_minor_leech_1" w="234" h="53" fw="39" fh="53">weapons_ri_minor/ri_minor_leech_1.png</animSheet>
+<weaponAnim name="ri_minor_leech_1">
+	<sheet>ri_minor_leech_1</sheet>
+	<desc length="6" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>3</fireFrame>
+	<firePoint  x="17" y="10"/>
+	<mountPoint x="6" y="32"/>
+	<boost>ri_minor_leech_1_chargeglow</boost>
+	<chargeImage>weapons_ri_minor/ri_minor_leech_1_glow.png</chargeImage>
+</weaponAnim>
+
+<animSheet name="ri_minor_leech_3" w="261" h="36" fw="29" fh="36">weapons_ri_minor/ri_minor_leech_3.png</animSheet>
+<weaponAnim name="ri_minor_leech_3">
+	<sheet>ri_minor_leech_3</sheet>
+	<desc length="9" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>3</fireFrame>
+	<firePoint  x="14" y="7"/>
+	<mountPoint x="4" y="21"/>
+	<chargeImage>weapons_ri_minor/ri_minor_leech_3_glow.png</chargeImage>
+</weaponAnim>
+</FTL>
+
+<!--Lostsun-->
+<FTL>
+<animSheet name="ri_minor_lostsun_1" w="204" h="59" fw="34" fh="59">weapons_ri_minor/ri_minor_lostsun_1.png</animSheet>
+<weaponAnim name="ri_minor_lostsun_1">
+	<sheet>ri_minor_lostsun_1</sheet>
+	<desc length="6" x="0" y="0"/>
+	<chargedFrame>4</chargedFrame>
+	<fireFrame>5</fireFrame>
+	<firePoint  x="20" y="24"/>
+	<mountPoint x="8" y="41"/>
+	<chargeImage>weapons_ri_minor/ri_minor_lostsun_1_glow.png</chargeImage>
+</weaponAnim>
+
+<animSheet name="ri_minor_lostsun_missile_fire_planted" w="35" h="35" fw="35" fh="35">projectiles/ri_minor_lostsun_missile_fire_planted.png</animSheet>
+<anim name="ri_minor_lostsun_missile_fire_planted">
+	<sheet>ri_minor_lostsun_missile_fire_planted</sheet>
+	<desc length="1" x="0" y="0"/>
+	<time>1</time>
+</anim>
+
+<animSheet name="ri_minor_lostsun_2" w="396" h="48" fw="44" fh="48">weapons_ri_minor/ri_minor_lostsun_2.png</animSheet>
+<weaponAnim name="ri_minor_lostsun_2">
+	<sheet>ri_minor_lostsun_2</sheet>
+	<desc length="9" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>5</fireFrame>
+	<firePoint  x="19" y="12"/>
+	<mountPoint x="7" y="30"/>
+	<chargeImage>weapons_ri_minor/ri_minor_lostsun_2_glow.png</chargeImage>
+</weaponAnim>
+</FTL>
+
+<!--Mantis-->
+<FTL>
+<animSheet name="ri_minor_mantis_2" w="264" h="75" fw="24" fh="75">weapons_ri_minor/ri_minor_mantis_2.png</animSheet>
+<weaponAnim name="ri_minor_mantis_2">
+	<sheet>ri_minor_mantis_2</sheet>
+	<desc length="11" x="0" y="0"/>
+	<chargedFrame>4</chargedFrame>
+	<fireFrame>7</fireFrame>
+	<firePoint  x="16" y="33"/>
+	<mountPoint x="6" y="49"/>
+</weaponAnim>
+</FTL>
+
+<!--Orchid-->
+<FTL>
+
+<animSheet name="ri_minor_orchid_root" w="420" h="35" fw="35" fh="35">people/ri_minor_orchid_root.png</animSheet>
+<anim name="ri_minor_orchid_root">
+	<sheet>ri_minor_orchid_root</sheet>
+	<desc length="12" x="0" y="0"/>
+	<time>10.0</time>
+</anim>
+<animSheet name="ri_minor_orchid_1" w="299" h="45" fw="23" fh="45">weapons_ri_minor/ri_minor_orchid_1.png</animSheet>
+<weaponAnim name="ri_minor_orchid_1">
+	<sheet>ri_minor_orchid_1</sheet>
+	<desc length="13" x="0" y="0"/>
+	<chargedFrame>8</chargedFrame>
+	<fireFrame>11</fireFrame>
+	<firePoint x="13" y="16"/>
+	<mountPoint x="4" y="35"/>
+</weaponAnim>
+<animSheet name="ri_minor_orchid_2_charge" w="240" h="61" fw="40" fh="61">weapons_ri_minor/ri_minor_orchid_2_chargeglow.png</animSheet>
+<anim name="ri_minor_orchid_2_charge">
+	<sheet>ri_minor_orchid_2_charge</sheet>
+	<desc length="6" x="0" y="0"/>
+	<time>1.0</time>
+</anim>
+<animSheet name="ri_minor_orchid_2" w="520" h="61" fw="40" fh="61">weapons_ri_minor/ri_minor_orchid_2.png</animSheet>
+<weaponAnim name="ri_minor_orchid_2">
+	<sheet>ri_minor_orchid_2</sheet>
+	<desc length="13" x="0" y="0"/>
+	<chargedFrame>8</chargedFrame>
+	<fireFrame>11</fireFrame>
+	<firePoint x="21" y="16"/>
+	<mountPoint x="8" y="47"/>
+	<boost>ri_minor_orchid_2_charge</boost>
+</weaponAnim>
+</FTL>
+
+<!--Rebel-->
+<FTL>
+</FTL>
+
+<!--Rock-->
+<FTL>
+</FTL>
+
+<!--Shell-->
+<FTL>
+</FTL>
+
+<!--Slug-->
+<FTL>
+</FTL>
+
+<!--Union-->
+<FTL>
+</FTL>
+
+<!--Vampweed-->
+<FTL>
+</FTL>
+
+<!--Zoltan-->
+<FTL>
+</FTL>

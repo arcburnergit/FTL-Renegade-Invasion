@@ -1,0 +1,180 @@
+<FTL>
+<mod:findName name="START_BEACON_EXPLAIN">
+	<mod-append:choice hidden="false" req="prof_beacon_active" blue="true">
+		<text>Overcharge the strange beacon using your FTL drive?</text>
+		<event>
+			<item_modify>
+				<item type="fuel" min="-1" max="-1"/>
+			</item_modify>
+			<text>The beacon pulses violently and a cascading signal ricochets outwards into the depths of space. You detect several responding signals, hopefully they're friendly - or atleast carry powerful loot.</text>
+			<achievement silent="false">ACH_ACC_SIGNAL</achievement>
+			<variable name="loc_ri_beacon_active" op="set" val="1"/>
+			<playSound>mysteriousBeacon</playSound>
+			<choice>
+				<text>Continue...</text>
+				<event>
+					<loadEvent>STORAGE_CHECK</loadEvent>
+				</event>
+			</choice>
+		</event>
+	</mod-append:choice>
+	<mod-append:choice hidden="false" req="prof_beacon_active" blue="true">
+		<text>Supercharge the strange beacon using your FTL drive?</text>
+		<event>
+			<item_modify>
+				<item type="fuel" min="-3" max="-3"/>
+			</item_modify>
+			<text>The beacon pulses violently and a cascading signal ricochets outwards into the depths of space. You detect several responding signals, hopefully they're friendly - or atleast carry powerful loot.</text>
+			<achievement silent="false">ACH_ACC_SIGNAL</achievement>
+			<variable name="loc_ri_beacon_active" op="set" val="2"/>
+			<playSound>mysteriousBeacon</playSound>
+			<quest event="RI_TRAVELER_START" />
+			<choice>
+				<text>Continue...</text>
+				<event>
+					<loadEvent>STORAGE_CHECK</loadEvent>
+				</event>
+			</choice>
+		</event>
+	</mod-append:choice>
+</mod:findName>
+
+<event name="RI_TRAVELER_START">
+	<preventQuest/>
+	<quest>
+		<nebulaBeacon>false</nebulaBeacon>
+		<nextSector>false</nextSector>
+		<aggressive>2</aggressive>
+	</quest>
+	<beaconType id="map_icon_traveler" global="true">
+		<color r="25" g="205" b="150" a="1.0"/>
+		<unvisitedTooltip>This is the location of abnormal energy signatures.</unvisitedTooltip>
+		<visitedTooltip>Explored location. Nothing left of interest.</visitedTooltip>
+	</beaconType>
+	<text>You've arrived at a seemingly ordinary beacon, but scans show a slip-tunnel opening. Someone with an MV drive is jumping in nearby!</text>
+	<choice hidden="true">
+		<text>Continue...</text>
+		<event load="RI_TRAVELER_LOAD"/>
+	</choice>
+</event>
+
+<event name="RI_TRAVELER_LOAD">
+	<loadEventList seeded="false" first="false" generate="true">
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		<event name="RI_TRAVELER_SPAWN"/>
+		
+		<event name="ENCOUNTER_SIREN_UNKNOWN"/>
+		
+		<event name="ENCOUNTER_CALLIE"/>
+	</loadEventList>
+</event>
+
+<event name="RI_TRAVELER_SPAWN">
+	<loadEventList seeded="false" first="true" generate="true" default="RI_TRAVELER_ERROR">
+		<event name="RI_TRAVELER_SECTORS13" req="loc_sector_count" lvl="0" max_lvl="2"/>
+		<event name="RI_TRAVELER_CHAOS" req="chaos_mode" lvl="1"/>
+		<event name="RI_TRAVELER_SECTORS45" req="loc_sector_count" lvl="3" max_lvl="4"/>
+		<event name="RI_TRAVELER_SECTORS67" req="loc_sector_count" lvl="5"/>
+	</loadEventList>
+</event>
+
+
+<event name="RI_TRAVELER_ERROR">
+	<text>[NOTE FROM DEVS]: An error occurred in spawning a Renegade. Please report this bug FOR RENEGADE INVASION ADDON along with the sector # you found it in.</text>
+</event>
+<event name="RI_TRAVELER_CHAOS">
+	<playSound>gm_renegade</playSound>
+	<loadEventList seeded="false" first="false" generate="true">
+		<event name="MV_TRAVELER_BOSS"/>
+	</loadEventList>
+</event>
+<event name="RI_TRAVELER_SECTORS13">
+	<loadEventList seeded="false" first="false" generate="true">
+		<event name="RI_TRAVELER_FIGHT"/>
+	</loadEventList>
+</event>
+<event name="RI_TRAVELER_SECTORS45">
+	<loadEventList seeded="false" first="false" generate="true">
+		<event name="MV_TRAVELER_BOSS"/>
+		<event name="MV_TRAVELER_BOSS"/>
+		<event name="MV_TRAVELER_BOSS"/>
+		<event name="MV_TRAVELER_BOSS"/>
+		<event name="RI_TRAVELER_FIGHT"/>
+		<event name="RI_TRAVELER_FIGHT"/>
+		<event name="RI_TRAVELER_FIGHT"/>
+		<event name="RI_TRAVELER_FIGHT"/>
+		<event name="RI_TRAVELER_FIGHT"/>
+	</loadEventList>
+</event>
+<event name="RI_TRAVELER_SECTORS67">
+	<loadEventList seeded="true" first="false" generate="true">
+		<event name="MV_TRAVELER_BOSS"/>
+		<event name="MV_TRAVELER_BOSS"/>
+		<event name="MV_TRAVELER_BOSS"/>
+		<event name="RI_TRAVELER_FIGHT"/>
+	</loadEventList>
+</event>
+
+<event name="RI_TRAVELER_FIGHT">
+	<loadEventList seeded="false" first="false" generate="true">
+		<!--event name="RI_TRAVELER_UNION_1"/>
+		<event name="RI_TRAVELER_UNION_1"/>
+		<event name="RI_TRAVELER_UNION_2"/>
+		<event name="RI_TRAVELER_UNION_3"/>
+		<event name="RI_TRAVELER_UNION_4"/>
+		<event name="RI_TRAVELER_UNION_5"/-->
+		<event name="RI_TRAVELER_CRYSTAL_1"/>
+		<event name="RI_TRAVELER_CRYSTAL_2"/>
+		<event name="RI_TRAVELER_DYNASTY_1"/>
+		<event name="RI_TRAVELER_DYNASTY_2"/>
+		<event name="RI_TRAVELER_ENGI_1"/>
+		<event name="RI_TRAVELER_ENGI_2"/>
+		<event name="RI_TRAVELER_ENGI_3"/>
+		<event name="RI_TRAVELER_ENGINEER_1"/>
+		<event name="RI_TRAVELER_ENGINEER_2"/>
+		<event name="RI_TRAVELER_FEDERATION_1"/>
+		<event name="RI_TRAVELER_FEDERATION_2"/>
+		<event name="RI_TRAVELER_FEDERATION_3"/>
+		<event name="RI_TRAVELER_FEDERATION_4"/>
+		<event name="RI_TRAVELER_FREEMAN_1"/>
+		<event name="RI_TRAVELER_FREEMAN_2"/>
+		<event name="RI_TRAVELER_LEECH_1"/>
+		<event name="RI_TRAVELER_LEECH_2"/>
+		<event name="RI_TRAVELER_LEECH_3"/>
+		<event name="RI_TRAVELER_LOSTSUN_1"/>
+		<event name="RI_TRAVELER_LOSTSUN_2"/>
+		<event name="RI_TRAVELER_MANTIS_1"/>
+		<event name="RI_TRAVELER_MANTIS_2"/>
+		<event name="RI_TRAVELER_ORCHID_1"/>
+		<event name="RI_TRAVELER_ORCHID_2"/>
+		<!--event name="RI_TRAVELER_VAMPWEED_1"/>
+		<event name="RI_TRAVELER_VAMPWEED_2"/>
+		<event name="RI_TRAVELER_REBEL_1"/>
+		<event name="RI_TRAVELER_REBEL_2"/>
+		<event name="RI_TRAVELER_REBEL_3"/>
+		<event name="RI_TRAVELER_REBEL_4"/>
+		<event name="RI_TRAVELER_ROCK_1"/>
+		<event name="RI_TRAVELER_ROCK_2"/>
+		<event name="RI_TRAVELER_SHELL_1"/>
+		<event name="RI_TRAVELER_SHELL_2"/>
+		<event name="RI_TRAVELER_SHELL_3"/>
+		<event name="RI_TRAVELER_SLUG_1"/>
+		<event name="RI_TRAVELER_SLUG_2"/>
+		<event name="RI_TRAVELER_SLUG_3"/>
+		<event name="RI_TRAVELER_ZOLTAN_1"/>
+		<event name="RI_TRAVELER_ZOLTAN_2"/>
+		<event name="RI_TRAVELER_ZOLTAN_3"/-->
+	</loadEventList>
+</event>
+
+</FTL>

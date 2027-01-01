@@ -343,8 +343,8 @@
 <weaponBlueprint name="RI_MINOR_ENGI_3">
 	<type>LASER</type>
 	<flavorType>Ion Blast</flavorType>
-	<title>Heavy Ion</title>
-	<short>Heavy Ion</short>
+	<title>Weighted Ion</title>
+	<short>Weighted Ion</short>
 	<tip>tip_ion</tip>
 	<locked>1</locked>
 	<desc>This Heavy Ion charges up after each shot, at 3 charges the next shot will do twice the ion damage and consume all charges.</desc>
@@ -362,7 +362,7 @@
 	<power>2</power>
 	<cost>55</cost>
 	<bp>4</bp>
-	<rarity>3</rarity>
+	<rarity>0</rarity>
 	<image>ion_heavy</image>
 	<boost>
 		<type>damage</type>
@@ -649,20 +649,20 @@
 
 <!--FreeMantis-->
 <FTL>
-<weaponBlueprint name="BOMB_FREE">
+<weaponBlueprint name="RI_MINOR_FREEMAN_1">
 	<type>BOMB</type>
 	<tip>tip_missiles_recycler</tip>
-	<title>Recycler Bomb</title>
-	<short>Recycler B.</short>
+	<title>Upcycler Bomb</title>
+	<short>Upcycler B.</short>
 	<locked>1</locked>
-	<desc>Self-teleporting explosive that converts useless materials into explosives. Does not require ammunition, but has a longer cooldown and can only fire a limited number of times each fight.</desc>
+	<desc>Self-teleporting explosive that converts useless materials into explosives. Creates an additional missile when fired, but has an even lower shot limit.</desc>
 	<tooltip>Bomb weapon; requires a missile; does 2 damage, but only damages system, not hull. Can target your own ship.</tooltip>
 	<damage>0</damage>
 	<sysDamage>2</sysDamage>
 	<persDamage>2</persDamage>
 	<accuracyMod>30</accuracyMod>
 	<missiles>0</missiles>
-	<shotLimit>4</shotLimit>
+	<shotLimit>3</shotLimit>
 	<shots>1</shots>
 	<sp>0</sp>
 	<fireChance>1</fireChance>
@@ -671,7 +671,7 @@
 	<power>1</power>
 	<cost>52</cost>
 	<bp>4</bp>
-	<rarity>4</rarity>
+	<rarity>0</rarity>
 	<image>bomb_small</image>
 	<explosion>explosion_random</explosion>
 	<launchSounds>
@@ -680,22 +680,525 @@
 	<hitShipSounds>
 		<sound>smallExplosion</sound>
 	</hitShipSounds>
-	<weaponArt>bomblauncher_recycle</weaponArt>
+	<weaponArt>ri_minor_freeman_1</weaponArt>
 	<iconImage>bomb</iconImage>
 </weaponBlueprint>
 
-<crewBlueprint name="mantis_free">
+<crewBlueprint name="ri_minor_freeman_2">
 	<desc>The friendly Free Mantis have rebelled from the Hive, and now live their lives independent and addicted to their synthesized pheromones.
 	
 	Inherited Mantis stat: halved repair speed</desc>
-	<title>Free Mantis</title>
-	<short>Free Mantis</short>
+	<title>Unlimited Mantis</title>
+	<short>Unlimited Mantis</short>
 	<cost>50</cost>
 	<bp>2</bp>
-	<rarity>2</rarity>
+	<rarity>0</rarity>
 	<powerList>
-		<power>Active Ability: Temporarily greatly increases speed and damage</power>
+		<power>Active Ability: Permanently increases health, speed, and damage alongside the temporary boosts.</power>
 		<power>Inflicts 1.2x damage in crew combat</power>
 	</powerList>
 </crewBlueprint>
+</FTL>
+
+<!--Leech-->
+<FTL>
+<weaponBlueprint name="RI_MINOR_LEECH_1">
+	<type>BURST</type>
+	<flavorType>Physical Projectile Blast</flavorType>
+	<drone_targetable>1</drone_targetable>
+	<title>Chain Syphon Gun</title>
+	<short>Chain Syphon</short>
+	<tip>tip_flak</tip>
+	<desc>Fires 3 projectiles in a random area that excel at taking down shields. Each volley contains an empowered shot that grants your weapon system 1 bonus power, stacks up to 3 times and resets on jump.</desc>
+	<tooltip>Fires a blast of debris across a random area doing up to 3 damage.</tooltip>
+	<radius>42</radius>
+	<damage>1</damage>
+	<shots>1</shots>
+	<sp>0</sp>
+	<spin>720</spin>
+	<fireChance>0</fireChance>
+	<breachChance>1</breachChance>
+	<cooldown>16</cooldown>
+	<power>2</power>
+	<cost>80</cost>
+	<bp>10</bp>
+	<speed>26</speed>
+	<rarity>0</rarity>
+	<projectiles>
+		<projectile count="1" fake="false">debris_large_fire</projectile>
+		<projectile count="2" fake="false">debris_med</projectile>
+		<projectile count="3" fake="true">debris_small</projectile>
+	</projectiles>
+	<boost>
+		<type>cooldown</type>
+		<amount>3</amount>
+		<count>3</count>
+	</boost>
+	<launchSounds>
+		<sound>flak</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>flakImpact1</sound>
+		<sound>flakImpact2</sound>
+		<sound>flakImpact3</sound>
+		<sound>flakImpact4</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_leech_1</weaponArt> 
+	<iconImage>flak</iconImage>
+</weaponBlueprint>
+
+<weaponBlueprint name="DRONE_RI_MINOR_LEECH_2">
+	<type>BURST</type>
+	<drone_targetable>1</drone_targetable>
+	<title>Drone Flak</title>
+	<damage>0</damage>
+	<radius>42</radius>
+	<damage>1</damage>
+	<speed>26</speed>
+	<shots>1</shots>
+	<spin>720</spin>
+	<sp>0</sp>
+	<fireChance>0</fireChance>
+	<breachChance>2</breachChance>
+	<rarity>0</rarity>
+	<projectiles>
+		<projectile count="4" fake="false">debris_med</projectile>
+	</projectiles>
+	<launchSounds>
+		<sound>flak</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>flakImpact1</sound>
+		<sound>flakImpact2</sound>
+		<sound>flakImpact3</sound>
+		<sound>flakImpact4</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>shotgun</weaponArt>
+</weaponBlueprint>
+<droneBlueprint name="RI_MINOR_LEECH_2">
+	<type>COMBAT</type>
+	<tip>tip_amp_combat</tip>
+	<title>Gambler Drone</title>
+	<short>Gambler</short>
+	<desc>Unlike your standard drone, this specialized drone will launch a field of scrap containing anywhere from 0 to 4 projectiles.</desc>
+	<power>2</power>
+	<cooldown>1000</cooldown>
+	<dodge>0</dodge>
+	<speed>15</speed>
+	<cost>50</cost>
+	<bp>3</bp>
+	<droneImage>drone_ri_minor_leech_2</droneImage>
+	<weaponBlueprint>DRONE_RI_MINOR_LEECH_2</weaponBlueprint>
+	<rarity>0</rarity>
+	<iconImage>combat</iconImage>
+</droneBlueprint>
+
+<weaponBlueprint name="RI_MINOR_LEECH_3">
+	<type>BURST</type>
+	<flavorType>Physical Projectile Blast</flavorType>
+	<drone_targetable>1</drone_targetable>
+	<title>Leech Gun MK I</title>
+	<short>Leech I</short>
+	<tip>tip_flak</tip>
+	<desc>A small, lower power Flak cannon that shoots 2 projectiles and a leech at the target, the leech projectile inherits it's stats from the leech clone cannon.</desc>
+	<tooltip>Fires a blast of debris across a random area doing up to 3 damage.</tooltip>
+	<radius>42</radius>
+	<damage>1</damage>
+	<shots>1</shots>
+	<sp>0</sp>
+	<spin>720</spin>
+	<fireChance>0</fireChance>
+	<breachChance>1</breachChance>
+	<cooldown>20</cooldown>
+	<power>1</power>
+	<cost>45</cost>
+	<bp>10</bp>
+	<speed>26</speed>
+	<rarity>0</rarity>
+	<projectiles>
+		<projectile count="2" fake="false">debris_med</projectile>
+		<projectile count="1" fake="false" blueprint="CLONE_CANNON_LEECH">leechproj</projectile>
+		<projectile count="1" fake="true">debris_small</projectile>
+	</projectiles>
+	<launchSounds>
+		<sound>flak</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>flakImpact1</sound>
+		<sound>flakImpact2</sound>
+		<sound>flakImpact3</sound>
+		<sound>flakImpact4</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_leech_3</weaponArt> 
+	<iconImage>flak</iconImage>
+</weaponBlueprint>
+</FTL>
+
+<!--Lost Sun-->
+<FTL>
+<weaponBlueprint name="RI_MINOR_LOSTSUN_1">
+	<type>MISSILES</type>
+	<tip>tip_missiles</tip>
+	<title>'Pyrrhus' Missiles</title>
+	<short>'Pyrrhus'</short>
+	<desc>This Missile is loaded with explosives which will always start a fire upon impact. Additionally the missile will become lodged for 10 seconds and flood the room with oxygen.</desc>
+	<tooltip>Fires 1 missile; does 1 damage; pierces all shields.</tooltip>
+	<damage>2</damage>
+	<!--<sysDamage>-1</sysDamage>-->
+	<accuracyMod>10</accuracyMod>
+	<missiles>1</missiles>
+	<speed>50</speed>
+	<shots>1</shots>
+	<sp>10</sp>
+	<fireChance>10</fireChance>
+	<breachChance>0</breachChance>
+	<stunChance>2</stunChance>
+	<cooldown>18</cooldown>
+	<power>2</power>
+	<cost>70</cost>
+	<bp>2</bp>
+	<rarity>0</rarity>
+	<roomStatBoosts>
+		<statBoost name="healAmount">
+			<boostType>FLAT</boostType>
+			<amount>0</amount>
+			<shipTarget>ALL</shipTarget>
+			<crewTarget>ALLIES</crewTarget>
+			<droneTarget>ALL</droneTarget>
+			<duration>10</duration>
+			<!--<dangerRating>0.25</dangerRating>-->
+			<roomAnim renderLayer="3">
+				<anim animType="center">ri_minor_lostsun_missile_fire_planted</anim>
+			</roomAnim>
+		</statBoost>
+	</roomStatBoosts>
+	<image>missile_fire</image>
+	<launchSounds>
+		<sound>smallMissile1</sound>
+		<sound>smallMissile2</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>explosion_heavy</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_lostsun_1</weaponArt>
+	<iconImage>missile</iconImage>
+</weaponBlueprint>
+
+<weaponBlueprint name="RI_MINOR_LOSTSUN_2_DEBRIS">
+	<type>LASER</type>
+	<flavorType>Physical Projectile Blast</flavorType>
+	<drone_targetable>1</drone_targetable>
+	<title>Ignited Buckshot</title>
+	<short>Fire Buck</short>
+	<desc>YOU SHOULD NEVER SEE THIS</desc>
+	<tooltip>Fires a blast of debris across a random area doing up to 7 damage.</tooltip>
+	<radius>55</radius>
+	<damage>0</damage>
+	<spin>720</spin>
+	<shots>1</shots>
+	<sp>0</sp>
+	<fireChance>10</fireChance>
+	<breachChance>0</breachChance>
+	<cooldown>15</cooldown>
+	<power>3</power>
+	<cost>80</cost>
+	<bp>10</bp>
+	<speed>26</speed>
+	<rarity>0</rarity>
+	<image>debris_small</image>
+	<launchSounds>
+		<sound>flak</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>flakImpact1</sound>
+		<sound>flakImpact2</sound>
+		<sound>flakImpact3</sound>
+		<sound>flakImpact4</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_lostsun_2</weaponArt> 
+	<iconImage>flak</iconImage>
+</weaponBlueprint>
+<weaponBlueprint name="RI_MINOR_LOSTSUN_2">
+	<type>BURST</type>
+	<flavorType>Physical Projectile Blast</flavorType>
+	<drone_targetable>1</drone_targetable>
+	<title>Ignited Buckshot</title>
+	<short>Fire Buck</short>
+	<tip>tip_flak</tip>
+	<desc>Fires 4 flaming projectiles that have an increased chance to start a fire. Fires 6 additional fragments over a larger area that do no damage but are guarenteed to start fires.</desc>
+	<tooltip>Fires a blast of debris across a random area doing up to 7 damage.</tooltip>
+	<radius>55</radius>
+	<damage>1</damage>
+	<spin>720</spin>
+	<shots>1</shots>
+	<sp>0</sp>
+	<fireChance>8</fireChance>
+	<breachChance>0</breachChance>
+	<cooldown>15</cooldown>
+	<power>3</power>
+	<cost>80</cost>
+	<bp>10</bp>
+	<speed>26</speed>
+	<rarity>0</rarity>
+	<projectiles>
+		<projectile count="1" fake="false">debris_large_fire</projectile>
+		<projectile count="3" fake="false">debris_med</projectile>
+		<projectile count="6" fake="false" blueprint="RI_MINOR_LOSTSUN_2_DEBRIS">debris_small</projectile>
+	</projectiles>
+	<launchSounds>
+		<sound>flak</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>flakImpact1</sound>
+		<sound>flakImpact2</sound>
+		<sound>flakImpact3</sound>
+		<sound>flakImpact4</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_lostsun_2</weaponArt> 
+	<iconImage>flak</iconImage>
+</weaponBlueprint>
+</FTL>
+
+<!--Mantis-->
+<FTL>
+<augBlueprint name="RI_MINOR_MANTIS_1">
+	<title>Bloodthirsty Pheromones</title>
+	<desc>Strength inducing pheromones that are dispersed through the Life Support system, with their effects persisting even on the enemy ship. Each powered level reduces active ability cooldowns by 15% and increases movement speed by 33%. Additionally, every time one of your mantis crew kill an enemy crewmember, or are in the same room when they die, they gain 1% damage.</desc>
+	<cost>70</cost>
+	<bp>9</bp>
+	<rarity>0</rarity>
+	<stackable>false</stackable>
+</augBlueprint>
+
+<weaponBlueprint name="RI_MINOR_MANTIS_2"> <!--.45 DPS-->
+	<type>LASER</type>
+	<title>Bloodletting</title>
+	<short>Bloodletting</short>
+	<tip>tip_light_laser</tip>
+	<desc>This Light Laser increases in firerate the lower hull integrity you have, scaling from 4 seconds at max hull to 1.5 seconds at 1 hull.</desc>
+	<tooltip>Light laser; 1 damage, no system damage. 2.2 second cooldown.</tooltip>
+	<damage>1</damage>
+	<noSysDamage>true</noSysDamage>
+	<noPersDamage>true</noPersDamage>
+	<accuracyMod>10</accuracyMod>
+	<shots>1</shots>
+	<sp>0</sp>
+	<fireChance>0</fireChance>
+	<breachChance>7</breachChance>
+	<cooldown>4</cooldown>
+	<power>1</power>
+	<cost>35</cost>
+	<bp>2</bp>
+	<rarity>0</rarity>
+	<image>laser_light</image>
+	<launchSounds>
+		<sound>laser_light</sound>
+		<sound>laser_light</sound>
+		<sound>laser_light</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>hitHull2</sound>
+		<sound>hitHull3</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_mantis_2</weaponArt>
+	<iconImage>laser</iconImage>
+</weaponBlueprint>
+</FTL>
+
+<!--Orchid-->
+<FTL>
+<weaponBlueprint name="RI_MINOR_ORCHID_1">
+    <type>MISSILES</type>
+	<flavorType>Kernel Launcher</flavorType>
+    <tip>tip_kernel_elite</tip>
+    <title>Root</title>
+	<short>Root</short>
+    <desc>This kernel weapon roots hit enemy crewmembers in place, preventing them from moving for 10 seconds.</desc>
+    <tooltip>Fires 1 kernel; 1 damage; pierces all shields; guaranteed breach.</tooltip>
+    <damage>1</damage>
+    <missiles>1</missiles>
+    <freeMissileChance>50</freeMissileChance>
+	<statBoosts>
+		<statBoost name="canMove">
+			<boostType>SET</boostType>
+			<value>false</value>
+			<shipTarget>ALL</shipTarget>
+			<crewTarget>ALL</crewTarget>
+			<affectsSelf>true</affectsSelf>
+			<maxStacks>1</maxStacks>
+			<duration>10</duration>
+		</statBoost>
+		<statBoost name="moveSpeedMultiplier">
+			<boostType>SET</boostType>
+			<amount>0</amount>
+			<shipTarget>ALL</shipTarget>
+			<crewTarget>ALL</crewTarget>
+			<affectsSelf>true</affectsSelf>
+			<maxStacks>1</maxStacks>
+			<duration>10</duration>
+			<boostAnim>ri_minor_orchid_root</boostAnim>
+		</statBoost>
+	</statBoosts>
+    <shots>2</shots>
+    <sp>10</sp>
+    <stun>7</stun>
+    <fireChance>0</fireChance>
+    <breachChance>3</breachChance>
+    <stunChance>10</stunChance>
+    <cooldown>13</cooldown>
+    <power>1</power>
+    <cost>65</cost>
+    <bp>6</bp>
+    <rarity>0</rarity>
+    <image>kernel_projectile_elite</image>
+    <launchSounds>
+        <sound>kernel_launch1</sound>
+        <sound>kernel_launch2</sound>
+        <sound>kernel_launch3</sound>
+    </launchSounds>
+    <hitShipSounds>
+        <sound>smallExplosion</sound>
+    </hitShipSounds>
+    <hitShieldSounds>
+        <sound>hitShield1</sound>
+        <sound>hitShield2</sound>
+        <sound>hitShield3</sound>
+    </hitShieldSounds>
+    <missSounds>
+        <sound>miss</sound>
+    </missSounds>
+    <weaponArt>ri_minor_orchid_1</weaponArt>
+    <iconImage>missile</iconImage>
+</weaponBlueprint>
+<weaponBlueprint name="RI_MINOR_ORCHID_2">
+	<type>MISSILES</type>
+	<flavorType>Kernel Launcher</flavorType>
+	<tip>tip_kernel_elite</tip>
+	<title>Pop Kernel</title>
+	<short>Pop Kernel</short>
+	<desc>This chain kernal takes twice as long to reach maximum chain, but it's chain level also increases when any other weapon on your ship fires.</desc>
+	<tooltip>Cooldown drops the more it fires.</tooltip>
+	<damage>1</damage>
+	<missiles>1</missiles>
+	<freeMissileChance>60</freeMissileChance>
+	<shots>1</shots>
+	<sp>10</sp>
+	<stun>7</stun>
+	<fireChance>0</fireChance>
+	<breachChance>3</breachChance>
+	<stunChance>10</stunChance>
+	<cooldown>11</cooldown>
+	<power>3</power>
+	<cost>75</cost>
+	<bp>6</bp>
+	<rarity>0</rarity>
+	<image>kernel_projectile_elite</image>
+	<boost>
+		<type>cooldown</type>
+		<amount>1.5</amount>
+		<count>6</count>
+	</boost>
+	<launchSounds>
+		<sound>kernel_launch1</sound>
+		<sound>kernel_launch2</sound>
+		<sound>kernel_launch3</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>smallExplosion</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_orchid_2</weaponArt>
+	<iconImage>missile</iconImage>
+</weaponBlueprint>
+</FTL>
+
+<!--Rebel-->
+<FTL>
+</FTL>
+
+<!--Rock-->
+<FTL>
+</FTL>
+
+<!--Shell-->
+<FTL>
+</FTL>
+
+<!--Slug-->
+<FTL>
+</FTL>
+
+<!--Union-->
+<FTL>
+</FTL>
+
+<!--Vampweed-->
+<FTL>
+</FTL>
+
+<!--Zoltan-->
+<FTL>
 </FTL>

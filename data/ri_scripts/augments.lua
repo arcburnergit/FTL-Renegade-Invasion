@@ -41,3 +41,44 @@ script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projec
 		weapon.table.ri_minor_fed_skip_next_check = false
 	end
 end)
+
+
+local mantis_boost_damage = Hyperspace.StatBoostDefinition()
+mantis_boost_damage.stat = Hyperspace.CrewStat.DAMAGE_MULTIPLIER
+mantis_boost_damage.amount = 0.01
+mantis_boost_damage.boostType = Hyperspace.StatBoostDefinition.BoostType.ADD
+mantis_boost_damage.boostSource = Hyperspace.StatBoostDefinition.BoostSource.AUGMENT
+mantis_boost_damage.shipTarget = Hyperspace.StatBoostDefinition.ShipTarget.ALL
+mantis_boost_damage.crewTarget = Hyperspace.StatBoostDefinition.CrewTarget.ALL
+mantis_boost_damage.duration = -1
+mantis_boost_damage.realBoostId = Hyperspace.StatBoostDefinition.statBoostDefs:size()
+Hyperspace.StatBoostDefinition.statBoostDefs:push_back(mantis_boost_damage)
+
+local mantis_crew = {}
+for item in vter(Hyperspace.Blueprints:GetBlueprintList("LIST_CREW_MANTIS")) do
+	mantis_crew[item] = true
+end
+
+script.on_internal_event(Defines.InternalEvents.CREW_LOOP, function(crewmem)
+	local shipManager = Hyperspace.ships(1 - crewmem.iShipId)
+	if crewmem.health.first <= 0 and (not crewmem:IsDrone()) and shipManager:HasAugmentation("RI_MINOR_MANTIS_1") > 0 and (not crewmem.table.ri_minor_mantis_dead) then
+		crewmem.table.ri_minor_mantis_dead = true
+
+		local crewShip = Hyperspace.ships(crewmem.currentShipId)
+
+		for crew in vter(crewShip.vCrewList) do
+			if mantis_crew[crew.type] and crew.iShipId ~= crewmem.iShipId then
+				Hyperspace.StatBoostManager.GetInstance():CreateTimedAugmentBoost(Hyperspace.StatBoost(mantis_boost_damage), crew)
+			end
+		end
+	elseif crewmem.health.first > 0 and crewmem.table.ri_minor_mantis_dead then
+		crewmem.table.ri_minor_mantis_dead = nil
+	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.HAS_EQUIPMENT, function(shipManager, equipment, value)
+	if equipment == "UPG_AETHER_SCANNERS" and Hyperspace.playerVariables.loc_ri_beacon_active >= 1 then
+		value = value + 1
+	end
+	return Defines.Chain.CONTINUE, value
+end)

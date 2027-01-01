@@ -61,3 +61,10 @@ function mods.ri.get_room_at_location(shipManager, location, includeWalls)
 	return Hyperspace.ShipGraph.GetShipInfo(shipManager.iShipId):GetSelectedRoom(location.x, location.y, includeWalls)
 end
 local get_room_at_location = mods.ri.get_room_at_location
+
+function mods.ri.get_random_point_in_radius(center, radius)
+	r = radius * math.sqrt(math.random())
+	theta = math.random() * 2 * math.pi
+	return Hyperspace.Pointf(center.x + r * math.cos(theta), center.y + r * math.sin(theta))
+end
+local get_random_point_in_radius = mods.ri.get_random_point_in_radius

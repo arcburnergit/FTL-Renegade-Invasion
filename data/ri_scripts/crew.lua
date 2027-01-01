@@ -45,3 +45,44 @@ script.on_internal_event(Defines.InternalEvents.ACTIVATE_POWER, function(power, 
 	end
 	return Defines.Chain.CONTINUE
 end)
+
+local freeman_boost_health = Hyperspace.StatBoostDefinition()
+freeman_boost_health.stat = Hyperspace.CrewStat.MAX_HEALTH
+freeman_boost_health.amount = 1
+freeman_boost_health.boostType = Hyperspace.StatBoostDefinition.BoostType.ADD
+freeman_boost_health.boostSource = Hyperspace.StatBoostDefinition.BoostSource.AUGMENT
+freeman_boost_health.shipTarget = Hyperspace.StatBoostDefinition.ShipTarget.ALL
+freeman_boost_health.crewTarget = Hyperspace.StatBoostDefinition.CrewTarget.ALL
+freeman_boost_health.duration = -1
+freeman_boost_health.realBoostId = Hyperspace.StatBoostDefinition.statBoostDefs:size()
+Hyperspace.StatBoostDefinition.statBoostDefs:push_back(freeman_boost_health)
+
+local freeman_boost_speed = Hyperspace.StatBoostDefinition()
+freeman_boost_speed.stat = Hyperspace.CrewStat.MOVE_SPEED_MULTIPLIER
+freeman_boost_speed.amount = 1.03
+freeman_boost_speed.boostType = Hyperspace.StatBoostDefinition.BoostType.MULT
+freeman_boost_speed.boostSource = Hyperspace.StatBoostDefinition.BoostSource.AUGMENT
+freeman_boost_speed.shipTarget = Hyperspace.StatBoostDefinition.ShipTarget.ALL
+freeman_boost_speed.crewTarget = Hyperspace.StatBoostDefinition.CrewTarget.ALL
+freeman_boost_speed.duration = -1
+freeman_boost_speed.realBoostId = Hyperspace.StatBoostDefinition.statBoostDefs:size()
+Hyperspace.StatBoostDefinition.statBoostDefs:push_back(freeman_boost_speed)
+
+local freeman_boost_damage = Hyperspace.StatBoostDefinition()
+freeman_boost_damage.stat = Hyperspace.CrewStat.DAMAGE_MULTIPLIER
+freeman_boost_damage.amount = 1.03
+freeman_boost_damage.boostType = Hyperspace.StatBoostDefinition.BoostType.MULT
+freeman_boost_damage.boostSource = Hyperspace.StatBoostDefinition.BoostSource.AUGMENT
+freeman_boost_damage.shipTarget = Hyperspace.StatBoostDefinition.ShipTarget.ALL
+freeman_boost_damage.crewTarget = Hyperspace.StatBoostDefinition.CrewTarget.ALL
+freeman_boost_damage.duration = -1
+freeman_boost_damage.realBoostId = Hyperspace.StatBoostDefinition.statBoostDefs:size()
+Hyperspace.StatBoostDefinition.statBoostDefs:push_back(freeman_boost_damage)
+
+script.on_internal_event(Defines.InternalEvents.ACTIVATE_POWER, function(power, ship)
+	if power.def.name == "og_minor_freeman_2_boost" then
+		Hyperspace.StatBoostManager.GetInstance():CreateTimedAugmentBoost(Hyperspace.StatBoost(freeman_boost_health), power.crew)
+		Hyperspace.StatBoostManager.GetInstance():CreateTimedAugmentBoost(Hyperspace.StatBoost(freeman_boost_speed), power.crew)
+		Hyperspace.StatBoostManager.GetInstance():CreateTimedAugmentBoost(Hyperspace.StatBoost(freeman_boost_damage), power.crew)
+	end
+end)
