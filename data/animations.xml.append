@@ -694,14 +694,66 @@
 
 <!--Rock-->
 <FTL>
+<animSheet name="ri_minor_rock_2" w="297" h="78" fw="33" fh="78">weapons_ri_minor/ri_minor_rock_2.png</animSheet>
+<weaponAnim name="ri_minor_rock_2">
+	<sheet>ri_minor_rock_2</sheet>
+	<desc length="9" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>5</fireFrame>
+	<firePoint  x="23" y="14"/>
+	<mountPoint x="9" y="55"/>
+	<chargeImage>weapons_ri_minor/ri_minor_rock_2_glow.png</chargeImage>
+</weaponAnim>
 </FTL>
 
 <!--Shell-->
 <FTL>
+<animSheet name="ri_minor_shell_1" w="216" h="76" fw="27" fh="76">weapons_ri_minor/ri_minor_shell_1.png</animSheet>
+<weaponAnim name="ri_minor_shell_1">
+	<sheet>ri_minor_shell_1</sheet>
+	<desc length="8" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>5</fireFrame>
+	<firePoint  x="20" y="17"/>
+	<mountPoint x="9" y="52"/>
+	<chargeImage>weapons_ri_minor/ri_minor_shell_1_glow.png</chargeImage>
+</weaponAnim>
 </FTL>
 
 <!--Slug-->
 <FTL>
+<animSheet name="ri_minor_slug_1" w="550" h="67" fw="25" fh="67">weapons_ri_minor/ri_minor_slug_1.png</animSheet>
+<weaponAnim name="ri_minor_slug_1">
+	<sheet>ri_minor_slug_1</sheet>
+	<desc length="22" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>10</fireFrame>
+	<firePoint  x="16" y="11"/>
+	<mountPoint x="3" y="48"/>
+	<chargeImage>weapons_ri_minor/ri_minor_slug_1_glow.png</chargeImage>
+</weaponAnim>
+
+<animSheet name="ri_minor_slug_2" w="240" h="46" fw="30" fh="46">weapons_ri_minor/ri_minor_slug_2.png</animSheet>
+<weaponAnim name="ri_minor_slug_2">
+	<sheet>ri_minor_slug_2</sheet>
+	<desc length="8" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>2</fireFrame>
+	<firePoint x="18" y="19"/>
+	<mountPoint x="3" y="37"/>
+	<chargeImage>weapons_ri_minor/ri_minor_slug_2_glow.png</chargeImage>
+</weaponAnim>
+
+<animSheet name="ri_minor_slug_3" w="232" h="47" fw="29" fh="47">weapons_ri_minor/ri_minor_slug_3.png</animSheet>
+<weaponAnim name="ri_minor_slug_3">
+	<sheet>ri_minor_slug_3</sheet>
+	<desc length="8" x="0" y="0"/>
+	<chargedFrame>1</chargedFrame>
+	<fireFrame>5</fireFrame>
+	<firePoint  x="16" y="6"/>
+	<mountPoint x="4" y="32"/>
+	<chargeImage>weapons_ri_minor/ri_minor_slug_3_glow.png</chargeImage>
+</weaponAnim>
 </FTL>
 
 <!--Union-->

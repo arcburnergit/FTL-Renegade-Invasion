@@ -177,3 +177,194 @@ script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projec
 		end
 	end
 end)
+
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
+	local shipManager = Hyperspace.ships(weapon.iShipId)
+	if weapon.blueprint.name == "RI_MINOR_ROCK_2" and is_first_shot(weapon, true) then
+		projectile.damage.fireChance = 0
+		projectile.damage.breachChance = 10
+		projectile.table.ri_minor_rock_crack = true
+		projectile.flight_animation = Hyperspace.Animations:GetAnimation("ba_laser_artillery_shot")
+		projectile.flight_animation:Start(true)
+	end
+end)
+
+local rock_breach_blueprint = Hyperspace.Blueprints:GetWeaponBlueprint("RI_MINOR_ROCK_2_BREACH")
+script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA_HIT, function(shipManager, projectile, location, damage, shipFriendlyFire)
+	if projectile.table.ri_minor_rock_crack then
+		local angle = math.random(0, 360)
+		local target_pos = offset_point_in_direction(location, angle, 500, 0)
+		local target_neg = offset_point_in_direction(location, angle, -500, 0)
+		local spaceManager = Hyperspace.App.world.space
+		local proj_pos = spaceManager:CreateBeam(
+			rock_breach_blueprint,
+			location,
+			projectile.currentSpace,
+			projectile.ownerId,
+			location,
+			target_pos,
+			projectile.destinationSpace,
+			500,
+			0
+			)
+		local proj_neg = spaceManager:CreateBeam(
+			rock_breach_blueprint,
+			location,
+			projectile.currentSpace,
+			projectile.ownerId,
+			location,
+			target_neg,
+			projectile.destinationSpace,
+			500,
+			0
+			)
+	end
+	return Defines.Chain.CONTINUE
+end)
+
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
+	if weapon.blueprint.name == "RI_MINOR_SHELL_1" then
+		projectile.table.ri_minor_shell_weapon = weapon
+	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA_HIT, function(shipManager, projectile, location, damage, shipFriendlyFire)
+	if projectile.table.ri_minor_shell_weapon then
+		local room = get_room_at_location(shipManager, location, true)
+		if not shipManager:GetSystemInRoom(room) then
+			local weapon = projectile.table.ri_minor_shell_weapon
+			weapon.cooldown.first = weapon.cooldown.first + 2.5
+		end
+	end
+	return Defines.Chain.CONTINUE
+end)
+
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
+	if weapon.blueprint.name == "RI_MINOR_SLUG_1" then
+		local shipManager = Hyperspace.ships(1 - weapon.iShipId)
+		for crewmem in vter(shipManager.vCrewList) do
+			if crewmem.table.ri_minor_slug_stun then
+				crewmem.fStunTime = 3.0
+			end
+		end
+	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA_HIT, function(shipManager, projectile, location, damage, shipFriendlyFire)
+	if projectile.extend.name == "RI_MINOR_SLUG_1" then
+		local room = get_room_at_location(shipManager, location, true)
+		for crewmem in vter(shipManager.vCrewList) do
+			if crewmem.iRoomId == room and crewmem.iShipId == shipManager.iShipId then
+				crewmem.table.ri_minor_slug_stun = true
+			end
+		end
+	end
+	return Defines.Chain.CONTINUE
+end)
+
+script.on_internal_event(Defines.InternalEvents.JUMP_ARRIVE, function(shipManager)
+	if shipManager.iShipId == 0 then
+		for crewmem in vter(shipManager.vCrewList) do
+			if crewmem.table.ri_minor_slug_stun then
+				crewmem.table.ri_minor_slug_stun = nil
+			end
+		end
+	end
+end)
+
+local ri_minor_slug_stun_image = Hyperspace.Resources:CreateImagePrimitiveString("people/ri_minor_slug_stun.png", -17, -17, 0, Graphics.GL_Color(1, 1, 1, 1), 1.0, false)
+script.on_render_event(Defines.RenderEvents.CREW_MEMBER_HEALTH, function(crewmem)
+	if crewmem.table.ri_minor_slug_stun then
+		local position = crewmem:GetPosition()
+		Graphics.CSurface.GL_PushMatrix()
+		Graphics.CSurface.GL_Translate(position.x, position.y, 0)
+		Graphics.CSurface.GL_RenderPrimitive(ri_minor_slug_stun_image)
+		Graphics.CSurface.GL_PopMatrix()
+	end
+	return Defines.Chain.CONTINUE
+end, function() return Defines.Chain.CONTINUE end)
+
+local ion_active = {[0] = false, [1] = false}
+script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
+	if shipManager:HasEquipment("RI_MINOR_SLUG_3") then
+		for weapon in vter(shipManager:GetWeaponList()) do
+			if weapon.blueprint.name == "RI_MINOR_SLUG_3" and weapon:IsChargedGoal() then
+				ion_active[shipManager.iShipId] = true
+			end
+		end
+	end
+end)
+
+script.on_internal_event(Defines.InternalEvents.GET_AUGMENTATION_VALUE, function(shipManager, aug, value)
+	if aug == "ION_ARMOR" and ion_active[shipManager.iShipId] then
+		value = 1
+	end
+	return Defines.Chain.CONTINUE, value
+end)
+script.on_internal_event(Defines.InternalEvents.HAS_AUGMENTATION, function(shipManager, aug, value)
+	if aug == "ION_ARMOR" and ion_active[shipManager.iShipId] then
+		value = 1
+	end
+	return Defines.Chain.CONTINUE, value
+end)
+script.on_internal_event(Defines.InternalEvents.HAS_EQUIPMENT, function(shipManager, aug, value)
+	if aug == "ION_ARMOR" and ion_active[shipManager.iShipId] then
+		value = 1
+	end
+	return Defines.Chain.CONTINUE, value
+end)
+
+script.on_internal_event(Defines.InternalEvents.SHIELD_COLLISION, function(shipManager, projectile, damage, responce)
+	if ion_active[shipManager.iShipId] and damage.iIonDamage > 0 then
+		for weapon in vter(shipManager:GetWeaponList()) do
+			if weapon.blueprint.name == "RI_MINOR_SLUG_3" and weapon:IsChargedGoal() then
+				weapon.cooldown.first = 0
+				break
+			end
+		end
+	end
+	return Defines.Chain.CONTINUE
+end)
+script.on_internal_event(Defines.InternalEvents.DAMAGE_AREA_HIT, function(shipManager, projectile, location, damage, shipFriendlyFire)
+	if ion_active[shipManager.iShipId] and damage.iIonDamage > 0 then
+		for weapon in vter(shipManager:GetWeaponList()) do
+			if weapon.blueprint.name == "RI_MINOR_SLUG_3" and weapon:IsChargedGoal() then
+				weapon.cooldown.first = 0
+				break
+			end
+		end
+	end
+	return Defines.Chain.CONTINUE
+end)
+
+script.on_internal_event(Defines.InternalEvents.DAMAGE_BEAM, function(shipManager, projectile, location, damage, realNewTile, beamHitType)
+	if beamHitType == Defines.BeamHit.NEW_ROOM then
+		if ion_active[shipManager.iShipId] and damage.iIonDamage > 0 then
+			for weapon in vter(shipManager:GetWeaponList()) do
+				if weapon.blueprint.name == "RI_MINOR_SLUG_3" and weapon:IsChargedGoal() then
+					weapon.cooldown.first = 0
+					weapon.fireWhenReady = false
+					break
+				end
+			end
+		end
+	end
+	return Defines.Chain.CONTINUE, beamHitType
+end)
+
+
+script.on_internal_event(Defines.InternalEvents.JUMP_ARRIVE, function(shipManager)
+	if shipManager:HasEquipment("RI_MINOR_SLUG_2") then
+		for weapon in vter(shipManager:GetWeaponList()) do
+			if weapon.blueprint.name == "RI_MINOR_SLUG_2" then
+				weapon.table.ri_minor_slug_double_damage = true
+			end
+		end
+	end
+end)
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
+	if weapon.table.ri_minor_slug_double_damage then
+		weapon.table.ri_minor_slug_double_damage = nil
+		projectile.damage.iPersDamage = 12
+	end
+end)

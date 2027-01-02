@@ -127,12 +127,6 @@
 
 <event name="RI_TRAVELER_FIGHT">
 	<loadEventList seeded="false" first="false" generate="true">
-		<!--event name="RI_TRAVELER_UNION_1"/>
-		<event name="RI_TRAVELER_UNION_1"/>
-		<event name="RI_TRAVELER_UNION_2"/>
-		<event name="RI_TRAVELER_UNION_3"/>
-		<event name="RI_TRAVELER_UNION_4"/>
-		<event name="RI_TRAVELER_UNION_5"/-->
 		<event name="RI_TRAVELER_CRYSTAL_1"/>
 		<event name="RI_TRAVELER_CRYSTAL_2"/>
 		<event name="RI_TRAVELER_DYNASTY_1"/>
@@ -157,12 +151,12 @@
 		<event name="RI_TRAVELER_MANTIS_2"/>
 		<event name="RI_TRAVELER_ORCHID_1"/>
 		<event name="RI_TRAVELER_ORCHID_2"/>
-		<!--event name="RI_TRAVELER_VAMPWEED_1"/>
-		<event name="RI_TRAVELER_VAMPWEED_2"/>
+		<!--
 		<event name="RI_TRAVELER_REBEL_1"/>
 		<event name="RI_TRAVELER_REBEL_2"/>
 		<event name="RI_TRAVELER_REBEL_3"/>
 		<event name="RI_TRAVELER_REBEL_4"/>
+		-->
 		<event name="RI_TRAVELER_ROCK_1"/>
 		<event name="RI_TRAVELER_ROCK_2"/>
 		<event name="RI_TRAVELER_SHELL_1"/>
@@ -171,9 +165,19 @@
 		<event name="RI_TRAVELER_SLUG_1"/>
 		<event name="RI_TRAVELER_SLUG_2"/>
 		<event name="RI_TRAVELER_SLUG_3"/>
+		<!--
+		<event name="RI_TRAVELER_UNION_1"/>
+		<event name="RI_TRAVELER_UNION_1"/>
+		<event name="RI_TRAVELER_UNION_2"/>
+		<event name="RI_TRAVELER_UNION_3"/>
+		<event name="RI_TRAVELER_UNION_4"/>
+		<event name="RI_TRAVELER_UNION_5"/>
+		<event name="RI_TRAVELER_VAMPWEED_1"/>
+		<event name="RI_TRAVELER_VAMPWEED_2"/>
 		<event name="RI_TRAVELER_ZOLTAN_1"/>
 		<event name="RI_TRAVELER_ZOLTAN_2"/>
-		<event name="RI_TRAVELER_ZOLTAN_3"/-->
+		<event name="RI_TRAVELER_ZOLTAN_3"/>
+		-->
 	</loadEventList>
 </event>
 

@@ -77,8 +77,39 @@ script.on_internal_event(Defines.InternalEvents.CREW_LOOP, function(crewmem)
 end)
 
 script.on_internal_event(Defines.InternalEvents.HAS_EQUIPMENT, function(shipManager, equipment, value)
-	if equipment == "UPG_AETHER_SCANNERS" and Hyperspace.playerVariables.loc_ri_beacon_active >= 1 then
+	local map = Hyperspace.App.world.starMap
+	if map.bOpen and equipment == "UPG_AETHER_SCANNERS" and Hyperspace.playerVariables.loc_ri_beacon_active >= 1 then
 		value = value + 1
 	end
 	return Defines.Chain.CONTINUE, value
+end)
+
+script.on_internal_event(Defines.InternalEvents.GET_AUGMENTATION_VALUE, function(shipManager, augment, value)
+	if augment == "ROCK_ARMOR" and shipManager:HasAugmentation("RI_MINOR_ROCK_1") > 0 and shipManager.ship.hullIntegrity.first >= math.floor(shipManager.ship.hullIntegrity.second * 0.75) then 
+		value = value + 0.3
+	end
+	return Defines.Chain.CONTINUE, value
+end)
+
+local list_crew_gas = {}
+for item in vter(Hyperspace.Blueprints:GetBlueprintList("LIST_CREW_GAS")) do
+	list_crew_gas[item] = true
+end
+
+script.on_internal_event(Defines.InternalEvents.CALCULATE_STAT_POST, function(crewmem, stat, def, amount, value)
+	if stat == Hyperspace.CrewStat.TRUE_HEAL_AMOUNT and crewmem.currentShipId ~= crewmem.iShipId and Hyperspace.ships(crewmem.currentShipId):HasAugmentation("RI_MINOR_SHELL_2") > 0 and (not list_crew_gas[crewmem.type]) and (not crewmem:IsDrone()) then
+		amount = amount - (crewmem.health.second * 0.05)
+	end
+	return Defines.Chain.CONTINUE, amount, value
+end)
+
+script.on_internal_event(Defines.InternalEvents.CALCULATE_STAT_POST, function(crewmem, stat, def, amount, value)
+
+	if stat ~= Hyperspace.CrewStat.ACTIVE_HEAL_AMOUNT or crewmem.currentShipId < 0 or not Hyperspace.ships(crewmem.currentShipId) then return Defines.Chain.CONTINUE, amount, value end
+	local shipManager = Hyperspace.ships(crewmem.currentShipId)
+
+	if crewmem.currentShipId == crewmem.iShipId and shipManager:HasAugmentation("RI_MINOR_SHELL_3") > 0 and shipManager:HasSystem(5) then
+		amount = amount + (crewmem.health.first * 0.03 * shipManager:GetSystem(5):GetEffectivePower())
+	end
+	return Defines.Chain.CONTINUE, amount, value
 end)

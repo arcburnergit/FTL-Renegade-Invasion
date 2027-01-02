@@ -280,6 +280,9 @@
 		</statBoosts>
 		<icon>icon_suzpheromones</icon>
     </mod-append:aug>
+	<mod-append:aug name="RI_MINOR_ROCK_1">
+    	<function name="ROCK_ARMOR" value="0.10" useForReqs="true" warning="false"/>
+    </mod-append:aug>
 </mod:findLike>
 
 <mod:findLike type="achievements" limit="1">
@@ -456,6 +459,62 @@
 			<achievement name="ACH_RI_TRAVELER_ORCHID_2">
 				<name>Orchid 2 Minor Renegade</name>
 				<description>Defeat the Orchid 2 Minor Renegade and get the Pop Kernel.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ROCK_1">
+				<name>Rock 1 Minor Renegade</name>
+				<description>Defeat the Rock 1 Minor Renegade and get the Assault Plating.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_ROCK_2">
+				<name>Rock 2 Minor Renegade</name>
+				<description>Defeat the Rock 2 Minor Renegade and get the Hull Cracker Laser.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_SHELL_1">
+				<name>Shell 1 Minor Renegade</name>
+				<description>Defeat the Shell 1 Minor Renegade and get the Hull Laser.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_SHELL_2">
+				<name>Shell 2 Minor Renegade</name>
+				<description>Defeat the Shell 2 Minor Renegade and get the Neuro Gas.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_SHELL_3">
+				<name>Shell 3 Minor Renegade</name>
+				<description>Defeat the Shell 3 Minor Renegade and get the Nano-bot Gas.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_SLUG_1">
+				<name>Slug 1 Minor Renegade</name>
+				<description>Defeat the Slug 1 Minor Renegade and get the Neura-Link.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_SLUG_2">
+				<name>Slug 2 Minor Renegade</name>
+				<description>Defeat the Slug 2 Minor Renegade and get the Opening Beam.</description>
+				<icon>ri_renegade</icon>
+				<header>Minor Renegade Defeated</header>
+				<sound>achievement</sound>
+			</achievement>
+			<achievement name="ACH_RI_TRAVELER_SLUG_3">
+				<name>Slug 3 Minor Renegade</name>
+				<description>Defeat the Slug 3 Minor Renegade and get the Absorber.</description>
 				<icon>ri_renegade</icon>
 				<header>Minor Renegade Defeated</header>
 				<sound>achievement</sound>

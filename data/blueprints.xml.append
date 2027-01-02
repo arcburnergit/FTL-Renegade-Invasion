@@ -1181,14 +1181,274 @@
 
 <!--Rock-->
 <FTL>
+<augBlueprint name="RI_MINOR_ROCK_1">
+	<title>Assault Plating</title>
+	<desc>While above 75% hull integrity, provides a 40% chance to negate hull damage, otherwise provides a 10% negation chance.</desc>
+	<cost>80</cost>
+	<bp>9</bp>
+	<rarity>0</rarity>
+	<stackable>false</stackable>
+</augBlueprint>
+
+<weaponBlueprint name="RI_MINOR_ROCK_2"> <!--.35 DPS-->
+	<type>LASER</type>
+	<title>Hull Cracker Laser</title>
+	<short>Hull Cracker Laser</short>
+	<tip>tip_laser</tip>
+	<desc>The first shot in the burst has a guaranteed breach chance and cracks the hull creating a line of breaches across the ship.</desc>
+	<tooltip>Heavy laser; 2 damage, 3 shots. 17 second cooldown.</tooltip>
+	<damage>2</damage>
+	<shots>3</shots>
+	<sp>0</sp>
+	<fireChance>1</fireChance>
+	<breachChance>3</breachChance>
+	<stunChance>3</stunChance>
+	<cooldown>17</cooldown>
+	<power>3</power>
+	<cost>80</cost>
+	<bp>10</bp>
+	<rarity>0</rarity>
+	<image>laser_heavy</image>
+	<launchSounds>
+		<sound>heavyLaser1</sound>
+		<sound>heavyLaser2</sound>
+		<sound>heavyLaser3</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>hitHull1</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_rock_2</weaponArt>
+	<iconImage>heavyL</iconImage>
+</weaponBlueprint>
+
+<weaponBlueprint name="RI_MINOR_ROCK_2_BREACH">
+	<type>BEAM</type>
+	<tip>tip_particle_beam</tip>
+	<title>Hull Cracker Beam</title>
+	<short>Hull Cracker Beam</short>
+	<desc>YOU SHOULD NEVER SEE THIS</desc>
+	<tooltip>Starts fires and does 1 hull damage per room.</tooltip>
+	<damage>0</damage>
+	<sysDamage>0</sysDamage>
+	<sp>100</sp>
+	<fireChance>0</fireChance>
+	<breachChance>10</breachChance>
+	<cooldown>19</cooldown>
+	<color>
+		<r>80</r>
+		<g>80</g>
+		<b>80</b>
+		<a>0</a>
+	</color>
+	<speed>100</speed>
+	<power>2</power>
+	<cost>65</cost>
+	<bp>6</bp>
+	<rarity>0</rarity>
+	<length>500</length>
+	<image>invisible</image>
+	<launchSounds>
+		<sound>beam2</sound>
+	</launchSounds>
+	<weaponArt>beam_particle</weaponArt>
+	<iconImage>beam</iconImage>
+</weaponBlueprint>
 </FTL>
 
 <!--Shell-->
 <FTL>
+<weaponBlueprint name="RI_MINOR_SHELL_1">
+	<type>LASER</type>
+	<title>Hull Laser</title>
+	<short>Hull</short>
+	<tip>tip_hull</tip>
+	<desc>When this anti-hull laser hits a systemless room, it refunds 2.5 seconds of it's charge time.</desc>
+	<tooltip>A-Hull laser; 1 damage, 3 shots. 16 second cooldown.</tooltip>
+	<damage>1</damage>
+	<shots>3</shots>
+	<sp>0</sp>
+	<fireChance>0</fireChance>
+	<breachChance>4</breachChance>
+    <stunChance>2</stunChance>
+	<cooldown>15</cooldown>
+	<hullBust>1</hullBust>
+	<power>2</power>
+	<cost>75</cost>
+	<bp>7</bp>
+	<rarity>0</rarity>
+	<image>laser_hull</image>
+	<launchSounds>
+		<sound>heavyLaser1</sound>
+		<sound>heavyLaser2</sound>
+		<sound>heavyLaser3</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>hitHull1</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_shell_1</weaponArt>
+	<iconImage>laserH</iconImage>
+</weaponBlueprint>
+
+<augBlueprint name="RI_MINOR_SHELL_2">
+	<title>Neuro Gas</title>
+	<desc>An odorous and very unpleasant gas that acts like a neurotoxin. Damages enemy boarders at a rate of 5% of their max hp/s.
+	
+Drones and the following species will be immune to the damage of the augment:
+Shells, Vampweeds, Lanius, Ghosts.</desc>
+	<cost>50</cost>
+	<bp>9</bp>
+	<rarity>0</rarity>
+	<stackable>false</stackable>
+</augBlueprint>
+
+<augBlueprint name="RI_MINOR_SHELL_3">
+	<title>Nano-bot Gas</title>
+	<desc>This odd formula of Shell gas carries special nano-medbots from the Medbay around the ship, healing allied crew at 3% of their current hp/s per level of the medbay.</desc>
+	<cost>50</cost>
+	<bp>9</bp>
+	<rarity>0</rarity>
+	<stackable>false</stackable>
+</augBlueprint>
 </FTL>
 
 <!--Slug-->
 <FTL>
+<weaponBlueprint name="RI_MINOR_SLUG_1">
+	<type>LASER</type>
+	<title>Neura-Link</title>
+	<short>Neura-Link</short>
+	<tip>tip_laser</tip>
+	<desc>Every time this stun laser hits an enemy crewmember, that crewmember is tagged and will be then stunned for 3 seconds whenever the laser fires for the rest of combat.</desc>
+	<tooltip>Burst laser; 1 damage, 2 shots. 12 second cooldown. Stuns crew for 12 seconds.</tooltip>
+	<damage>2</damage>
+	<shots>1</shots>
+	<stun>8</stun>
+	<sp>0</sp>
+	<fireChance>0</fireChance>
+	<breachChance>2</breachChance>
+	<cooldown>11</cooldown>
+	<power>1</power>
+	<cost>55</cost>
+	<bp>7</bp>
+	<rarity>3</rarity>
+	<image>laser_stun</image>
+	<launchSounds>
+		<sound>heavyLaser1</sound>
+		<sound>heavyLaser2</sound>
+		<sound>heavyLaser3</sound>
+	</launchSounds>
+	<hitShipSounds>
+	<sound>hitHull1</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>hitShield1</sound>
+		<sound>hitShield2</sound>
+		<sound>hitShield3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_slug_1</weaponArt>
+	<iconImage>laser</iconImage>
+</weaponBlueprint>
+
+<weaponBlueprint name="RI_MINOR_SLUG_2">
+	<type>BEAM</type>
+	<tip>tip_bio</tip>
+	<title>Opening Beam</title>
+	<short>Opening</short>
+	<desc>This radiation beam does 3 times the crew damage the first time it is fired each combat.</desc>
+	<tooltip>2 power beam weapon that greatly damages enemy crew.</tooltip>
+	<damage>0</damage>
+	<persDamage>4</persDamage>
+	<sp>2</sp>
+	<fireChance>0</fireChance>
+	<breachChance>3</breachChance>
+	<cooldown>13</cooldown>
+	<color>
+		<r>255</r>
+		<g>8</g>
+		<b>200</b>
+	</color>
+	<statBoosts>
+        <statBoost name="moveSpeedMultiplier" load="RAD_MOVE"/>
+		<statBoost name="stunMultiplier" load="RAD_STUN"/>
+        <statBoost name="repairSpeed" load="RAD_REPAIR"/>
+    </statBoosts>
+	<speed>30</speed>
+	<power>2</power>
+	<cost>50</cost>
+	<bp>6</bp>
+	<rarity>5</rarity>
+	<length>140</length>
+	<image>beam_contact</image>
+	<launchSounds>
+		<sound>beam2</sound>
+	</launchSounds>
+	<weaponArt>ri_minor_slug_2</weaponArt>
+	<iconImage>beam</iconImage>
+</weaponBlueprint>
+
+<weaponBlueprint name="RI_MINOR_SLUG_3">
+	<type>LASER</type>
+	<tip>tip_ion_stun</tip>
+	<title>Absorber</title>
+	<short>Absorber</short>
+	<locked>1</locked>
+	<desc>This stun ion provides 100% ion resistance to your ship while fully charged, however this weapon's charge is consumed when it passively blocks any ion damage.</desc>
+	<tooltip>Fires a single blast that does 1 ion damage. Can hit and disable shields as well as systems.</tooltip>
+	<stun>5</stun>
+	<damage>0</damage>
+	<ion>1</ion>
+	<speed>30</speed>
+	<shots>1</shots>
+	<sp>0</sp>
+	<fireChance>0</fireChance>
+	<breachChance>0</breachChance>
+	<cooldown>8</cooldown>
+	<power>1</power>
+	<cost>40</cost>
+	<bp>3</bp>
+	<rarity>3</rarity>
+	<image>ion_stun_shot</image>
+	<explosion>explosion_stun_ion</explosion>
+	<launchSounds>
+		<sound>ionShoot1</sound>
+		<sound>ionShoot2</sound>
+		<sound>ionShoot3</sound>
+	</launchSounds>
+	<hitShipSounds>
+		<sound>ionHit1</sound>
+		<sound>ionHit2</sound>
+		<sound>ionHit3</sound>
+	</hitShipSounds>
+	<hitShieldSounds>
+		<sound>ionShields1</sound>
+		<sound>ionShields2</sound>
+		<sound>ionShields3</sound>
+	</hitShieldSounds>
+	<missSounds>
+		<sound>miss</sound>
+	</missSounds>
+	<weaponArt>ri_minor_slug_3</weaponArt> 
+	<iconImage>ion</iconImage>
+</weaponBlueprint>
 </FTL>
 
 <!--Union-->
